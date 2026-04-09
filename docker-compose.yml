@@ -1,0 +1,10 @@
+services:
+  backend:
+    build: .
+    env_file:
+      - .env    # Docker lädt die .env automatisch und reicht sie an Python weiter
+    volumes:
+      # Verknüpft den lokalen Ordner mit dem Ordner im Container  (Mountet echten Ordner im Container)
+      - ./scans:/data/scans
+    environment:
+      - SCAN_PATH=/data/scans
