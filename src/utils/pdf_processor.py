@@ -4,13 +4,15 @@ from pathlib import Path
 from PIL import Image
 import pytesseract
 import io
+from api import llm_client
+from core import encoder
 
 
 
 
 
 class PDF_Handler():
-    def __init__(self, SCAN_PATH, db_names : set, allowed_confidence : float):
+    def __init__(self, SCAN_PATH, db_names : set, allowed_confidence : float, LLM_Calls):
         
         self.SCAN_PATH = SCAN_PATH
 
@@ -26,7 +28,13 @@ class PDF_Handler():
         # Erstellen eines Sets mit den jeweiligen Keys (den Dateinamen)
         self.file_names = set(self.PATH_MAP.keys())
         self.db_names = db_names
-        self.llm_model = 'gpt-4o-mini'
+        
+        
+        # Benötigte AI - Pipeline
+        self.Open_AI_Model = 'gpt-4o-mini'
+        self.temperature = 0.0
+        self.LLM_Calls = LLM_Calls
+        
 
 
         
@@ -45,32 +53,30 @@ class PDF_Handler():
         # Hier wird der absolute Pfad der missing_names - files geholt und schließlich ein Element ausgewählt.
         files_to_process = [self.PATH_MAP[key] for key in missing_names]
         
-        # 1. Doc aus dem set wird gezogen. - Doc ist hier ein Pfad! 
+        # Pfad aus der List und wird mit Pathlib in den RAM geladen. 
         file_path = files_to_process[0]
+        file_bytes = Path(file_path).read_bytes()           # Datei über Pathlib.read_bytes()-Funktion in den RAM laden, ohne sie zu öffnen.
+        # Fitz öffnet einen Stream auf die Bytes im RAM
+        doc = fitz.open(stream = file_bytes, filetype="pdf")
+        chosen_pdf_name = file_path.name                    # Dateinamen ziehen für späteren DB-Eintrag
 
-        # Tesseract gibt aus, wie die Rotation des PDF-Files sich gerade verhält und wie konfident tesseract ist. 
-        angle, confidence = self._rotation_and_confidence(file_path)
         
-        
-        # Hier wird die Confidence validiert. 
-        self._validate_confidence(confidence, angle)
+
+        # ===========================================================================================================
+        # Funktionsaufrufe zum Checken und Validieren der Winkel des Dokuments
+        # ===========================================================================================================
+
+        angle_tesseract, confidence_tesseract = self._angle_and_confidence(file_path)                               # Tesseract gibt aus, wie der angle des PDF-Files sich gerade verhält und wie confident Tesseract ist. 
+        final_angle = self._validate_confidence(doc, confidence_tesseract, angle_tesseract)                         # Hier wird die Confidence validiert.
+        doc = self._rotate_pdf(doc, final_angle)                                                                    # Die Rotation der jeweiligen Datei
 
 
+        # Doc speichern im file_path ohne Konkflikt, da die Datei im RAM geöffnet und bearbeitet wurde. 
+        doc.save(file_path, garbage=3)
 
-        # Die Rotation der jeweiligen Datei
-        self._rotate_pdf(file_path, angle)
 
-
-        # Dateinamen ziehen für spätere DB-Eintrag
-        chosen_pdf_name = file_path.name
-
-        # Pfad wird geöffnet. - Hier wird Doc zu einem tatsächlichen Dokument. 
-        doc = fitz.open(file_path)        
-        
 
         images_list = []
-
-
         for seite in doc:
             pix = seite.get_pixmap(dpi=300)
             img_data = pix.tobytes("jpg")
@@ -86,7 +92,7 @@ class PDF_Handler():
 
 
 
-    # hier werden 2 sets abgeglichen (db_names und self.file_names)    
+    # hier werden 2 sets abgeglichen (db_names und file_names)    
     def _check_with_db(self):
 
         missing_names = self.file_names - self.db_names
@@ -96,17 +102,15 @@ class PDF_Handler():
 
 
     # Funktion wird von der pdf_to_ram_bytes() aufgerufen und checkt über Tesseract und LLM-Call, ob in der korrekten shape. 
-    def _angle_and_confidence(self, file_path):
+    def _angle_and_confidence(self, doc):
 
-        doc = fitz.open(file_path)
-        
-        
+               
         # Nur die erste Seite wird für OSD gecheckt. 
         seite = doc[0]
         pix = seite.get_pixmap(dpi=75)
         img_data = pix.tobytes("jpg")
         
-        doc.close()
+        
 
 
         # in ein PIL-Image umwandeln (Tesseract benötigt das)
@@ -136,44 +140,71 @@ class PDF_Handler():
         
 
         # Werte werden Hier typisiert und später zurückgegeben.
-        angle = int(raw_angle)
-        confidence = float(raw_confidence)
+        angle_tesseract = int(raw_angle)
+        confidence_tesseract = float(raw_confidence)
 
 
-        return angle, confidence
+        return angle_tesseract, confidence_tesseract
     
     
 
 
-    def _validate_confidence(self, confidence, angle):
+    def _validate_confidence(self, doc, confidence_tesseract, angle_tesseract):
 
-        if confidence > self.allowed_confidence:
+        if confidence_tesseract > self.allowed_confidence:
             # TODO
                 # Hier muss ein Logging stattfinden mit dem tatsächlichen Confidence Score, Dateinamen
-            return
+            return angle_tesseract
         
 
-        if confidence <= self.allowed_confidence:
-            pass
-        # TODO
-            # Hier muss eine Logikabfolge reingeschrieben werden falls die Tesseract-Confidence die Schwelle unterschreitet
-            # LLM-Call (gpt-4o-mini). wenn der angle mit tesseract übereinstimmt: return
-                # Falls Diskrepanz: 2 Separate LLM-Calls mit Temperature >= 0.5. Um dem wirklich Sicherheit seitens des Modells zu erzwingen. 
-                    # Falls Diskrepanz weiterhin besteht: break. - Logging der Datei mit verweis: Menschliches Einpflegen notwendig. 
+        if confidence_tesseract <= self.allowed_confidence:
+            # Aus Praktikabilitätsgründen wird die Logik mit Listen beibehalten. 
+            image_list = []
+            seite = doc[0]
+            pix = seite.get_pixmap(dpi=75)
+            img_data = pix.tobytes("jpg")
+            image_list.append.append(img_data)
+
+            # Call dess LLMs bei Temp = 0
+            b64_string_list = encoder.encode_image(image_list)
+            angle_llm = self.LLM_Calls.send_image_to_llm_for_angle_verification(b64_string_list=b64_string_list, model = self.Open_AI_Model, temperature = self.temperature)
             
+            # Wenn beide übereinstimmen, dann wird der Winkel zurückgegeben
+            if angle_tesseract == angle_llm:
+                return angle_tesseract
+            
+            
+
+            # Falls beide nicht übereinstimmen, erfolgen zwei separate LLM-Calls mit erhöhter Temperature. 
+            if angle_tesseract != angle_llm:
+                
+                # Hier wird die Temmperatur auf 0.5 angehoben, um mehr Varianz zu ermöglichen und so zu erzwingen, dass das Modell sich "sicher" sein muss.  
+                self.temperature = 0.5
+
+                angle_llm1 = self.LLM_Calls.send_image_to_llm_for_angle_verification(b64_string_list=b64_string_list, model = self.Open_AI_Model, temperature = self.temperature)
+                angle_llm2 = self.LLM_Calls.send_image_to_llm_for_angle_verification(b64_string_list=b64_string_list, model = self.Open_AI_Model, temperature = self.temperature)
+
+
+                # Hier ist alles gut und es kann mit diesem Winkel weiter gearbeitet werden. 
+                if angle_llm1 == angle_llm2:
+                    # TODO Logging einfügen
+                    return angle_llm1
+                
+                
+                # Hier wird None zurückgegeben, da es keine Übereinstimmung zwischen zwei unabhängigen LLM_Calls gibt. 
+                if angle_llm1 != angle_llm2:
+                    # TODO Logging einfügen
+                    return None              
 
 
 
 
     # Funktion zum Drehen der PDF basierend auf dem Winkel. 
-    def _rotate_pdf(self, file_path, angle):
-        doc = fitz.open(file_path)
+    def _rotate_pdf(self, doc, final_angle):
 
         for page in doc:
 
-            final_rotation = (page.rotation + (360 - angle)) % 360
+            final_rotation = (page.rotation + (360 - final_angle)) % 360
             page.set_rotation(final_rotation)
 
-        
-        doc.save(file_path)
-        doc.close()
+        return doc
