@@ -27,7 +27,7 @@ class DeliveryItem(BaseModel):
 
 
 class AngleVerification(BaseModel):
-    reasoning: str = Field(description="Sehr kurze Analyse der Buchstabenausrichtung im GEDRUCKTEN Text")
+    reasoning: str = Field(description="Sehr kurze Analyse der Buchstabenausrichtung im GEDRUCKTEN Text (max. 20 Wörter)")
     angle: Literal[0, 90, 180, 270] = Field(description="Der festgestellte Drehwinkel")
 
 
@@ -152,7 +152,7 @@ class LLM_Calls():
             response_format=AngleVerification,
         )
 
-        return response.choices[0].message.parsed
+        return response.choices[0].message.parsed.angle
         
 
 
