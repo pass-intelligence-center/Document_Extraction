@@ -41,13 +41,18 @@ class Process_All():
             pass
         
         
-        # Eine Liste mit allen kodierten Bildern wird geholt
-        b64_string_list = encoder.encode_image(images_list = images_list, chosen_pdf_name = chosen_pdf_name)
+        # Eine Liste mit allen kodierten Bildern wird geholt, chosen_pdf_name wird hier als file_name-attribut übergeben, um im Falle eines Fehlers den passenden Dateinamen zu haben!
+        b64_string_list = encoder.encode_image(images_list = images_list, file_name = chosen_pdf_name)
 
-
-        
-            
 
 
         # Die Antwort des LLMs wird auf Basis der geholten Liste generiert
         response = self.LLM_Client.send_image_to_llm_for_read_out(b64_string_list = b64_string_list, temperature = 0)       
+
+
+        print(f"ausgewählte PDF: {chosen_pdf_name}")
+        print(response)
+        
+
+        # verarbeitetes File wird in DB eingetragen. 
+        self.DB.insert_file(chosen_pdf_name)

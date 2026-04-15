@@ -1,4 +1,4 @@
-
+from typing import List
 
 
 
@@ -22,6 +22,6 @@ class ImageEncodingB64Error(Exception):
 
 
 class EnvConstDoesNotExistError(Exception):
-    def __init__(self, message, const):
+    def __init__(self, message, missing: list):
         super().__init__(message)
-        self.const = const
+        self.missing = missing
