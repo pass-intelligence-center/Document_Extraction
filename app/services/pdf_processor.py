@@ -6,7 +6,7 @@ import pytesseract
 import platform
 import io
 from app.services import encoder 
-import core.custom_exceptions as C_Exceptions
+import app.core.custom_exceptions as C_Exceptions
 
 
 

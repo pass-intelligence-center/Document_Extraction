@@ -1,6 +1,6 @@
 import os
 from pathlib import Path
-import custom_exceptions as C_Exceptions
+import app.core.custom_exceptions as C_Exceptions
 
 
 

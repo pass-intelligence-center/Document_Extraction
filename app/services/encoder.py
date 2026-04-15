@@ -1,7 +1,7 @@
 import base64
 from pathlib import Path
 import os
-import core.custom_exceptions as C_Exceptions
+import app.core.custom_exceptions as C_Exceptions
 
 
 

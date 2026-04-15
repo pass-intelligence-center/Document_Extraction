@@ -1,8 +1,7 @@
-from pydantic import BaseModel, Field
-from typing import List, Optional, Literal
+from typing import List
 import os
 from openai import OpenAI
-from core.schemas import DeliveryResponse, AngleVerification
+from app.core.schemas import DeliveryResponse, AngleVerification
 
 
 
