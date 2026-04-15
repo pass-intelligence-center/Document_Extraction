@@ -21,6 +21,7 @@ class ImageEncodingB64Error(Exception):
         self.file_name = file_name
 
 
+
 class EnvConstDoesNotExistError(Exception):
     def __init__(self, message, missing_const: list):
         super().__init__(message)
