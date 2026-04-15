@@ -6,5 +6,7 @@ services:
     volumes:
       # Verknüpft den lokalen Ordner mit dem Ordner im Container  (Mountet echten Ordner im Container)
       - ./scans:/data/scans
+      - ./data:/data
     environment:
       - SCAN_PATH=/data/scans
+      - DB_PATH=/data

@@ -5,56 +5,34 @@ from PIL import Image
 import pytesseract
 import platform
 import io
-from core import encoder
+from app.services import encoder 
+import core.custom_exceptions as C_Exceptions
 
-
-
-# Custom Exception Klasse um einen Fehler zu werfen. 
-class PDFProcessingError(Exception):
-    def __init__(self, message, file_name):
-        super().__init__(message)
-        self.file_name = file_name
 
 
 
 
 class PDF_Handler():
-    def __init__(self, SCAN_PATH, db_names : set, allowed_confidence : float, LLM_Calls):
+    def __init__(self, SCAN_PATH, allowed_confidence : float, LLM_Calls):
         
         self.SCAN_PATH = SCAN_PATH
 
-        # Ein Dictionary wird erstellt, um die Dateinamen mit dem absoluten Pfad zu "verknüpfen". 
-        self.PATH_MAP = {pdf.name : pdf.absolute() for pdf in self.SCAN_PATH.glob("*.pdf")}
-
-        
-        if not self.PATH_MAP:
-            raise FileNotFoundError("Es liegt keine PDF im Verzeichnis!")
+        # Ein Dictionary wird erstellt, um die Dateinamen mit dem absoluten Pfad zu "verknüpfen" (wird ).
+        self.PATH_MAP = {}
         
         self.allowed_confidence = allowed_confidence
         
-        # Erstellen eines Sets mit den jeweiligen Keys (den Dateinamen)
-        self.file_names = set(self.PATH_MAP.keys())
-        self.db_names = db_names
-        
-        
-        # Benötigte AI - Pipeline
-        self.Open_AI_Model = 'gpt-4o'
+           
         self.temperature = 0.0
-        self.LLM_Calls = LLM_Calls
+        self.LLM_Client = LLM_Calls
         
 
 
         
-    def pdf_to_ram_bytes(self):
+    def pdf_to_ram_bytes(self, db_names : set):
         
         # Abgleich der Pfad-Dateien mit verarbeiteten Dateien 
-        missing_names = self._check_with_db()
-
-
-        # TODO 
-        # Hier muss noch ein sauberes Handling der Exception rein, damit das Programm nicht crashed.
-        if not missing_names:
-            raise Exception("Es wurden bereits alle PDFs verarbeitet.")
+        missing_names = self.check_with_db(db_names = db_names)    
 
         
         # Hier wird der absolute Pfad der missing_names - files geholt und schließlich ein Element ausgewählt.
@@ -82,7 +60,7 @@ class PDF_Handler():
         # Wenn der Winkel angepasst werden muss, wird hier die Datei gespeichert.
         if final_angle is None:
             
-            raise PDFProcessingError(message= "Der Winkel konnte nicht ermittelt werden. - Bitte manuell drehen.", file_name = chosen_pdf_name)
+            raise C_Exceptions.PDFProcessingError(message= "Der Winkel konnte nicht ermittelt werden. - Bitte manuell drehen.", file_name = chosen_pdf_name)
         
 
 
@@ -104,7 +82,7 @@ class PDF_Handler():
         doc.close()
 
         if not images_list:
-            raise PDFProcessingError(message = "Fehler beim Umwandeln der PDF zu JPG!", file_name = chosen_pdf_name)
+            raise C_Exceptions.PDFProcessingError(message = "Fehler beim Umwandeln der PDF zu JPG!", file_name = chosen_pdf_name)
 
 
         return images_list, chosen_pdf_name
@@ -112,10 +90,21 @@ class PDF_Handler():
 
 
     # hier werden 2 sets abgeglichen (db_names und file_names)    
-    def _check_with_db(self):
+    def check_with_db(self, db_names):
+        
+        self.PATH_MAP = {pdf.name : pdf.absolute() for pdf in self.SCAN_PATH.glob("*.pdf")}
+        
+        # Abfangen eines Fehlers, damit es nicht zum Crash führt. 
+        if not self.PATH_MAP:
+            raise FileNotFoundError("Es liegt keine PDF im Verzeichnis!")
+        
 
-        missing_names = self.file_names - self.db_names
+        # Erstellen eines Sets mit den jeweiligen Keys (den Dateinamen)     
+        file_names = set(self.PATH_MAP.keys())
 
+        missing_names = file_names - db_names     
+
+        
         return missing_names
     
 
@@ -197,7 +186,7 @@ class PDF_Handler():
 
             if confidence_tesseract > 5.0:
 
-                angle_llm = self.LLM_Calls.send_image_to_llm_for_angle_verification(b64_string_list=b64_string_list, model = self.Open_AI_Model, temperature = self.temperature)
+                angle_llm = self.LLM_Client.send_image_to_llm_for_angle_verification(b64_string_list=b64_string_list, model = self.Open_AI_Model, temperature = self.temperature)
                 
                 # Wenn beide übereinstimmen, dann wird der Winkel zurückgegeben
                 if angle_tesseract == angle_llm:
@@ -211,8 +200,8 @@ class PDF_Handler():
                     # Hier wird die Temmperatur auf 0.5 angehoben, um mehr Varianz zu ermöglichen und so zu erzwingen, dass das Modell sich "sicher" sein muss.  
                     self.temperature = 0
 
-                    angle_llm1 = self.LLM_Calls.send_image_to_llm_for_angle_verification(b64_string_list=b64_string_list, model = self.Open_AI_Model, temperature = self.temperature)
-                    angle_llm2 = self.LLM_Calls.send_image_to_llm_for_angle_verification(b64_string_list=b64_string_list, model = self.Open_AI_Model, temperature = self.temperature)
+                    angle_llm1 = self.LLM_Client.send_image_to_llm_for_angle_verification(b64_string_list=b64_string_list, model = self.Open_AI_Model, temperature = self.temperature)
+                    angle_llm2 = self.LLM_Client.send_image_to_llm_for_angle_verification(b64_string_list=b64_string_list, model = self.Open_AI_Model, temperature = self.temperature)
 
 
                     # Hier ist alles gut und es kann mit diesem Winkel weiter gearbeitet werden. 

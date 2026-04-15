@@ -2,54 +2,14 @@ from pydantic import BaseModel, Field
 from typing import List, Optional, Literal
 import os
 from openai import OpenAI
-
-
-
-
-# Wir definieren exakt, wie eine Position aussehen MUSS
-class DeliveryItem(BaseModel):
-   
-    ItemNo: str = Field(description="5-stellige Artikelnummer, ggf. mit 2-stelligem Suffix (z.B. 01234SK). Der Suffix ist IMMER zweistellig, falls vorhanden.")
-    DelivDate: Optional[str] = Field(None, description="Wareneingangsdatum DD.MM.YYYY")
-    Quantity: float = Field(description="Gelieferte Menge")
-    ChangeStatus: str = Field(description="Lieferscheinnummer")
-    OrderNo: Optional[str] = Field(None, description="Bestellnummer")
-    ExtBatchNo: Optional[str] = Field(None, description="Charge")
-    
-    # Fixwerte vom Chef (wie Konstanten in deinem Kernel)
-    ReleaseFlag: int = Field(default=9)
-    Status: int = Field(default=0)
-    
-    # Deine internen Zusatzfelder
-    DbRec_User_Text1: Optional[str] = None
-    DbRec_User_Text2: Optional[str] = None
-
-
-
-class AngleVerification(BaseModel):
-    reasoning: str = Field(description=(
-        "Kurze Analyse: Wie liegt das Bild?\n"
-        "Falls es vertikal (schräg) liegt, also NICHT 180 Grad oder 0 Grad, setze deinen GESAMTEN Fokus auf den Zeilenverlauf (von OBEN nach UNTEN oder von UNTEN nach OBEN).\n"
-        "Setze deinen FOKUS AUF EINZELNE WÖRTER und überlege, ob diese von UNTEN nach OBEN oder von OBEN nach UNTEN verlaufen!"
-        "Hier ist ein sauberes Identifizieren zwischen 90 Grad und 270 Grad IM Uhrzeigersinn EXTREM KRITISCH.\n"
-        "     - Text von OBEN nach UNTEN = 90° CW.\n"
-        "     - Text von UNTEN nach OBEN = 270° CW.\n"
-    ))
-    angle: Literal[0, 90, 180, 270] = Field(description="Der festgestellte Drehwinkel")
-
-
-
-# Eine Liste dieser Objekte
-class DeliveryResponse(BaseModel):
-    reasoning: str = Field(description="Denk logisch darüber nach, welche Positionen du anhand des Schemas und des Prompts erfassen sollst. Welche Artikelnummern wurden als valide erkannt (5-stellig + 2-Stelliger Suffix) und warum wurden Packaging-Positionen sowie lieferanteninterne Positionen / Nummern ignoriert?")
-    positions: List[DeliveryItem]
-
+from core.schemas import DeliveryResponse, AngleVerification
 
 
 
 class LLM_Calls():
-    def __init__(self):
-        self.API_KEY = os.getenv("OPENAI_API_KEY")     # ./Lieferscheine_auslesen/.env      - Falls es nciht über die .env funktioniert. 
+    def __init__(self, API_KEY, MODEL):
+        self.API_KEY = API_KEY     # ./Lieferscheine_auslesen/.env      - Falls es nciht über die .env funktioniert.
+        self.model = MODEL
 
         # Validierung: Wenn der Key None oder ein leerer String ist. 
         if not self.API_KEY:
@@ -62,7 +22,7 @@ class LLM_Calls():
 
 
 
-    def send_image_to_llm_for_read_out(self, b64_string_list: List[str], model : str, temperature: float):
+    def send_image_to_llm_for_read_out(self, b64_string_list: List[str], temperature: float):
 
         client = self.client
 
@@ -78,7 +38,7 @@ class LLM_Calls():
 
         # Hier der eigentliche Modellaufruf, per API
         response = client.beta.chat.completions.parse(
-            model=model,
+            model=self.model,
             temperature = temperature,
             messages=[
                 {
@@ -124,7 +84,7 @@ class LLM_Calls():
 
 
     # Methode zur Winkelverifizierung
-    def send_image_to_llm_for_angle_verification(self, b64_string_list: List[str], model: str, temperature: float):
+    def send_image_to_llm_for_angle_verification(self, b64_string_list: List[str], temperature: float):
         client = self.client
 
         user_content = [{"type": "text", "text": "Erkenne in welchem Drehwinkel sich das JPG befindet.\n"}]
@@ -139,7 +99,7 @@ class LLM_Calls():
         
         
         response = client.beta.chat.completions.parse(
-            model=model,
+            model=self.model,
             temperature=temperature,
             messages=[
                 {
@@ -176,5 +136,3 @@ class LLM_Calls():
         print(response.choices[0].message.parsed.reasoning)
         return response.choices[0].message.parsed.angle
         
-
-

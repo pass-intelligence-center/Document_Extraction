@@ -8,13 +8,10 @@ import logging
 
 
 class DataBaseHandler():
-    def __init__(self):
-
-        # __file__ = aktuelles Root-Verzeichnis, .resolve() = absoluter Pfad, .parent = eine Pfadebene nach oben. 
-        self.BASE_DIR = Path(__file__).resolve().parent.parent
-        
-        # Aus dem Rootverzeichnis (Projektverzeichnis) in das Unterverzeichnis mit dem DB (.sqlite)-File wechseln
-        self.db_path = self.BASE_DIR / "data" / "database.sqlite"
+    def __init__(self, DB_PATH):
+       
+        # Aus dem .env-file (Gemountetes Laufzeitdaten-Verzeichnis)
+        self.db_path = DB_PATH / "database.sqlite"
 
 
         self.db_path.parent.mkdir(parents = True, exist_ok = True)  # Falls schon da: mit exist_ok = True läuft der Code einfach weiter!
@@ -44,7 +41,7 @@ class DataBaseHandler():
 
 
     # Neuen DB-Eintrag in die DB einpflegen
-    def _insert_file(self, filename_of_handled_file : str):
+    def insert_file(self, filename_of_handled_file : str):
         
         if not isinstance(filename_of_handled_file, str):
             raise TypeError(f"Ungültiger Variablen-Typ bei: {type(filename_of_handled_file)}. Es muss ein String sein.")
@@ -64,7 +61,7 @@ class DataBaseHandler():
 
 
     
-    def _get_all_filenames(self):
+    def get_all_filenames(self):
         
         
         query = "SELECT filename FROM Tabelle"

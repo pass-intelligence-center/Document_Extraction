@@ -1,14 +1,14 @@
 import base64
 from pathlib import Path
 import os
+import core.custom_exceptions as C_Exceptions
 
 
 
 EXTENSIONS = ("*.png", "*.jpg", "*.jpeg", "*.gif", "*.webp")
 
 
-
-def encode_image(images_list : list) -> list:
+def encode_image(images_list : list, file_name: str) -> list:
     """Konvertiere Bild zu Base64"""
     base_64_list = []
     
@@ -16,6 +16,13 @@ def encode_image(images_list : list) -> list:
         base_64_string = base64.b64encode(image).decode('utf8')
         base_64_list.append(base_64_string)
     
+
+    if not base_64_list:
+        raise C_Exceptions.ImageEncodingB64Error("Beim Kodieren des Bildes in einen B64-String ist ein Fehler unterlaufen.", file_name = file_name)
+        # TODO
+            # Hier muss eine Logik eingebaut werden für das Logging des jeweiligen Fehlers.
+
+
     return base_64_list 
 
 
