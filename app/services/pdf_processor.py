@@ -13,39 +13,41 @@ import core.custom_exceptions as C_Exceptions
 
 
 class PDF_Handler():
-    def __init__(self, SCAN_PATH, allowed_confidence : float, LLM_Calls):
+    def __init__(self, SCAN_PATH, ALLOWED_CONFIDENCE : float, llm_calls):
         
         self.SCAN_PATH = SCAN_PATH
 
         # Ein Dictionary wird erstellt, um die Dateinamen mit dem absoluten Pfad zu "verknüpfen" (wird ).
         self.PATH_MAP = {}
         
-        self.allowed_confidence = allowed_confidence
+        self.ALLOWED_CONFIDENCE = ALLOWED_CONFIDENCE
         
            
         self.temperature = 0.0
-        self.LLM_Client = LLM_Calls
+        self.llm_calls = llm_calls
         
 
 
         
-    def pdf_to_ram_bytes(self, db_names : set):
+    def pdf_to_ram_bytes(self, missing_names: set):
         
         # Abgleich der Pfad-Dateien mit verarbeiteten Dateien 
-        missing_names = self.check_with_db(db_names = db_names)    
+        chosen_pdf_name = missing_names.pop()  
+        
+        # Hier gibt es explizit KEINEN KeyError (leeres Set), da pdf_to_ram_bytes
+        
 
-        
         # Hier wird der absolute Pfad der missing_names - files geholt und schließlich ein Element ausgewählt.
-        files_to_process = [self.PATH_MAP[key] for key in missing_names]
+        file_path = self.PATH_MAP[chosen_pdf_name]
         
-        # Pfad aus der List und wird mit Pathlib in den RAM geladen. 
-        file_path = files_to_process[0]
+
+        # Pfad wird mit Pathlib in den RAM geladen.
         file_bytes = Path(file_path).read_bytes()           # Datei über Pathlib.read_bytes()-Funktion in den RAM laden, ohne sie zu öffnen.
+        
         
         # Fitz öffnet einen Stream auf die Bytes im RAM
         doc = fitz.open(stream = file_bytes, filetype="pdf")
-        chosen_pdf_name = file_path.name                    # Dateinamen ziehen für späteren DB-Eintrag
-        print(chosen_pdf_name)
+        
         
 
         # ===========================================================================================================
@@ -85,7 +87,7 @@ class PDF_Handler():
             raise C_Exceptions.PDFProcessingError(message = "Fehler beim Umwandeln der PDF zu JPG!", file_name = chosen_pdf_name)
 
 
-        return images_list, chosen_pdf_name
+        return images_list, chosen_pdf_name, missing_names
 
 
 
@@ -166,13 +168,13 @@ class PDF_Handler():
 
     def _validate_confidence(self, doc, confidence_tesseract, angle_tesseract):
 
-        if confidence_tesseract > self.allowed_confidence:
+        if confidence_tesseract > self.ALLOWED_CONFIDENCE:
             # TODO
                 # Hier muss ein Logging stattfinden mit dem tatsächlichen Confidence Score, Dateinamen
             return angle_tesseract
         
 
-        if confidence_tesseract <= self.allowed_confidence:
+        if confidence_tesseract <= self.ALLOWED_CONFIDENCE:
             # Aus Praktikabilitätsgründen wird die Logik mit Listen beibehalten. 
             
             image_list = []
@@ -186,7 +188,7 @@ class PDF_Handler():
 
             if confidence_tesseract > 5.0:
 
-                angle_llm = self.LLM_Client.send_image_to_llm_for_angle_verification(b64_string_list=b64_string_list, model = self.Open_AI_Model, temperature = self.temperature)
+                angle_llm = self.llm_calls.send_image_to_llm_for_angle_verification(b64_string_list=b64_string_list, temperature = self.temperature)
                 
                 # Wenn beide übereinstimmen, dann wird der Winkel zurückgegeben
                 if angle_tesseract == angle_llm:
@@ -200,8 +202,8 @@ class PDF_Handler():
                     # Hier wird die Temmperatur auf 0.5 angehoben, um mehr Varianz zu ermöglichen und so zu erzwingen, dass das Modell sich "sicher" sein muss.  
                     self.temperature = 0
 
-                    angle_llm1 = self.LLM_Client.send_image_to_llm_for_angle_verification(b64_string_list=b64_string_list, model = self.Open_AI_Model, temperature = self.temperature)
-                    angle_llm2 = self.LLM_Client.send_image_to_llm_for_angle_verification(b64_string_list=b64_string_list, model = self.Open_AI_Model, temperature = self.temperature)
+                    angle_llm1 = self.llm_calls.send_image_to_llm_for_angle_verification(b64_string_list=b64_string_list, temperature = self.temperature)
+                    angle_llm2 = self.llm_calls.send_image_to_llm_for_angle_verification(b64_string_list=b64_string_list, temperature = self.temperature)
 
 
                     # Hier ist alles gut und es kann mit diesem Winkel weiter gearbeitet werden. 
@@ -224,8 +226,8 @@ class PDF_Handler():
             else: 
                 self.temperature = 0.0
 
-                angle_llm1 = self.LLM_Calls.send_image_to_llm_for_angle_verification(b64_string_list=b64_string_list, model = self.Open_AI_Model, temperature = self.temperature)
-                angle_llm2 = self.LLM_Calls.send_image_to_llm_for_angle_verification(b64_string_list=b64_string_list, model = self.Open_AI_Model, temperature = self.temperature)
+                angle_llm1 = self.llm_calls.send_image_to_llm_for_angle_verification(b64_string_list=b64_string_list, temperature = self.temperature)
+                angle_llm2 = self.llm_calls.send_image_to_llm_for_angle_verification(b64_string_list=b64_string_list, temperature = self.temperature)
 
 
                 # Hier ist alles gut und es kann mit diesem Winkel weiter gearbeitet werden. 
