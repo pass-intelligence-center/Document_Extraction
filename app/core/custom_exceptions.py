@@ -22,6 +22,6 @@ class ImageEncodingB64Error(Exception):
 
 
 class EnvConstDoesNotExistError(Exception):
-    def __init__(self, message, missing: list):
+    def __init__(self, message, missing_const: list):
         super().__init__(message)
-        self.missing = missing
+        self.missing_const = missing_const
