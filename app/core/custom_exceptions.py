@@ -19,3 +19,9 @@ class ImageEncodingB64Error(Exception):
     def __init__(self, message, file_name):
         super().__init__(message)
         self.file_name = file_name
+
+
+class EnvConstDoesNotExistError(Exception):
+    def __init__(self, message, const):
+        super().__init__(message)
+        self.const = const
