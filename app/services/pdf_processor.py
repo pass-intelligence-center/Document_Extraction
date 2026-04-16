@@ -7,6 +7,7 @@ import platform
 import io
 from app.services import encoder 
 import app.core.custom_exceptions as C_Exceptions
+from app.core.time_utils import WaitService
 
 
 
@@ -25,6 +26,7 @@ class PDF_Handler():
            
         self.temperature = 0.0
         self.llm_calls = llm_calls
+        self.chosen_pdf_name = str
         
 
 
@@ -32,7 +34,9 @@ class PDF_Handler():
     def pdf_to_ram_bytes(self, missing_names: set):
         
         # Abgleich der Pfad-Dateien mit verarbeiteten Dateien 
-        chosen_pdf_name = missing_names.pop()  
+        chosen_pdf_name = missing_names.pop() 
+        # Instanzvariable nehmen, damit _validate_confidence() sich einfach per self die Variable ziehen kann. 
+        self.chosen_pdf_name = chosen_pdf_name 
         
         # Hier gibt es explizit KEINEN KeyError (leeres Set), da pdf_to_ram_bytes
         
@@ -41,9 +45,42 @@ class PDF_Handler():
         file_path = self.PATH_MAP[chosen_pdf_name]
         
 
-        # Pfad wird mit Pathlib in den RAM geladen.
-        file_bytes = Path(file_path).read_bytes()           # Datei über Pathlib.read_bytes()-Funktion in den RAM laden, ohne sie zu öffnen.
+        # =========================================================================================================================
+        # Versuchen die Datei zu öffnen, daher eine try-except geschwungen und im except wird die timeout-Funktion aufgerufen
+        # =========================================================================================================================
+
+        permission_granted = False
+        max_counter = 0
+        max_retries = 50
+        while not permission_granted:
+            
+            try:
+                
+                # Datei über Pathlib.read_bytes()-Funktion in den RAM laden, ohne sie zu öffnen.
+                file_bytes = Path(file_path).read_bytes()
+                permission_granted = True           
+                
+            except PermissionError as e:
         
+                # Timeout setzen 100 ms warten
+                WaitService.time_out(timeout_seconds=0.1)
+
+                max_counter += 1
+
+                if max_counter == max_retries:
+                    raise C_Exceptions.PDFProcessingError(
+                        message="Datei dauerhaft blockiert und kann nicht verarbeitet werden.",
+                        file_name=chosen_pdf_name
+                    )
+                    # TODO
+                        # Hier muss ein Logging noch stattfinden. 
+
+                
+
+
+            
+
+
         
         # Fitz öffnet einen Stream auf die Bytes im RAM
         doc = fitz.open(stream = file_bytes, filetype="pdf")
@@ -183,8 +220,8 @@ class PDF_Handler():
             img_data = pix.tobytes("jpg")
             image_list.append(img_data)
 
-            # Call dess LLMs bei Temp = 0
-            b64_string_list = encoder.encode_image(image_list)
+            # Call des LLMs bei Temp = 0
+            b64_string_list = encoder.encode_image(image_list, self.chosen_pdf_name)
 
             if confidence_tesseract > 5.0:
 
