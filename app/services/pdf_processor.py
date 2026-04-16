@@ -68,6 +68,8 @@ class PDF_Handler():
                 max_counter += 1
 
                 if max_counter == max_retries:
+
+                    # Hier möglicherweise einen neuen CustomError schreiben, der ausschließlich für ein mit Errno13 (PermissionError) zusammenhängt und IM processing_service abgefangen wird.
                     raise C_Exceptions.PDFProcessingError(
                         message="Datei dauerhaft blockiert und kann nicht verarbeitet werden.",
                         file_name=chosen_pdf_name

@@ -3,7 +3,9 @@
 # ========================================================================================
 from app.database.database_handler import DataBaseHandler
 import app.core.custom_exceptions as C_Exceptions
-from app.core import config
+import app.core.config as config
+from app.services import pdf_processor, processing_service
+from app.clients import llm_client
 
 # ========================================================================================
 # Projektexterne (Libs / Frameworks) importieren
@@ -12,8 +14,6 @@ import os
 from pathlib import Path
 import sys
 from dotenv import load_dotenv
-from app.services import pdf_processor, processing_service
-from app.clients import llm_client
 import logging
 
 
@@ -69,6 +69,8 @@ if __name__ == "__main__":
 
         # Bestimmt die Schwelle ab der ein LLM-Call zur OSD-Validierung gecallt wird. (if ALLOWED_CONFIDENCE < confidence: ...)
         ALLOWED_CONFIDENCE = os.getenv("ALLOWED_CONFIDENCE")
+        # ALLOWED_CONFIDENCE wird hier umgewandelt in ein float
+        ALLOWED_CONFIDENCE = float(ALLOWED_CONFIDENCE)
         OPEN_AI_MODEL = os.getenv("OPEN_AI_MODEL")
         API_KEY = os.getenv("API_KEY")
 
@@ -82,10 +84,10 @@ if __name__ == "__main__":
         # ===============================================================================
         # Benötigte Objekte instanzieren und an Processing_Service übergeben
         # ===============================================================================    
-        db = DataBaseHandler(DB_Path = DB_PATH)
+        db = DataBaseHandler(DB_PATH = DB_PATH)
         llm_calls = llm_client.LLM_Calls(API_KEY=API_KEY, MODEL=OPEN_AI_MODEL)
-        pdf_handler = pdf_processor.PDF_Handler(SCAN_PATH=SCAN_PATH, ALLOWED_CONFIDENCE=ALLOWED_CONFIDENCE, db=db, llm_calls=llm_calls)
-        process_service = processing_service.Process_All(SCAN_PATH=SCAN_PATH, ALLOWED_CONFIDENCE=ALLOWED_CONFIDENCE, db=db, LLM_Calls=llm_calls, pdf_handler=pdf_handler)
+        pdf_handler = pdf_processor.PDF_Handler(SCAN_PATH=SCAN_PATH, ALLOWED_CONFIDENCE=ALLOWED_CONFIDENCE, llm_calls=llm_calls)
+        process_service = processing_service.Process_All(SCAN_PATH=SCAN_PATH, ALLOWED_CONFIDENCE=ALLOWED_CONFIDENCE, db=db, llm_calls=llm_calls, pdf_handler=pdf_handler)
         
         main(process_service)
 

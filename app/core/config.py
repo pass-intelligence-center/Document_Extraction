@@ -4,7 +4,7 @@ import app.core.custom_exceptions as C_Exceptions
 
 
 
-def validate_environment(SCAN_PATH, DB_PATH, ALLOWED_CONFIDENCE, OPEN_AI_MODEL, API_KEY):
+def validate_config(SCAN_PATH, DB_PATH, ALLOWED_CONFIDENCE, OPEN_AI_MODEL, API_KEY):
     
     required_constants = {
         "SCAN_PATH": SCAN_PATH, 
