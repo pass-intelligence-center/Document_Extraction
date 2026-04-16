@@ -1,4 +1,5 @@
-import encoder
+from app.services import encoder
+from app.core.time_utils import WaitService
 
 
 
@@ -38,10 +39,15 @@ class Process_All():
             
                 self._deamon_activity()
 
+                WaitService.time_out(timeout_seconds=1.0)
+
 
             # TODO 
                 # Hier könnte in der Theorie eine Multiprocessing eingeführt werden. um den selben Prozess MEHRFACH zu starten (falls mehrere Dateien vorhanden sind)
 
+
+
+            # TODO Hier die Try-exccept für lesen einer noch speichernden datei
             # Name der ausgewählten PDF sowie eine Liste an JPG-Bildern (aus dem urspr. PDF) werden geholt und das aktualisierte missing_names_set durch .pop() in der aufgerufenen Funktion.
             images_list, chosen_pdf_name, self.missing_names = self.pdf_handler.pdf_to_ram_bytes(missing_names=self.missing_names)
 
