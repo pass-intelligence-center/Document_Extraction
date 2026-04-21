@@ -1,0 +1,429 @@
+Epoche 1/300 | Loss - TRAIN: 0.9274 | Accuracy - TRAIN: 47.46% | Loss - EVAL 0.7735 | Accuracy - EVAL: 54.63
+Epoche 2/300 | Loss - TRAIN: 0.7722 | Accuracy - TRAIN: 51.01% | Loss - EVAL 0.7397 | Accuracy - EVAL: 54.37
+Epoche 3/300 | Loss - TRAIN: 0.7400 | Accuracy - TRAIN: 54.69% | Loss - EVAL 0.7167 | Accuracy - EVAL: 60.08
+Epoche 4/300 | Loss - TRAIN: 0.7188 | Accuracy - TRAIN: 58.98% | Loss - EVAL 0.6946 | Accuracy - EVAL: 67.64
+Epoche 5/300 | Loss - TRAIN: 0.6917 | Accuracy - TRAIN: 64.54% | Loss - EVAL 0.6594 | Accuracy - EVAL: 78.25
+Epoche 6/300 | Loss - TRAIN: 0.6560 | Accuracy - TRAIN: 69.27% | Loss - EVAL 0.6020 | Accuracy - EVAL: 81.72
+Epoche 7/300 | Loss - TRAIN: 0.6120 | Accuracy - TRAIN: 73.45% | Loss - EVAL 0.5459 | Accuracy - EVAL: 86.58
+Epoche 8/300 | Loss - TRAIN: 0.5617 | Accuracy - TRAIN: 77.68% | Loss - EVAL 0.4834 | Accuracy - EVAL: 86.03
+Epoche 9/300 | Loss - TRAIN: 0.5121 | Accuracy - TRAIN: 80.47% | Loss - EVAL 0.4268 | Accuracy - EVAL: 89.31
+Epoche 10/300 | Loss - TRAIN: 0.4712 | Accuracy - TRAIN: 82.60% | Loss - EVAL 0.3679 | Accuracy - EVAL: 92.70
+Epoche 11/300 | Loss - TRAIN: 0.4357 | Accuracy - TRAIN: 84.29% | Loss - EVAL 0.3159 | Accuracy - EVAL: 95.36
+Epoche 12/300 | Loss - TRAIN: 0.4027 | Accuracy - TRAIN: 85.99% | Loss - EVAL 0.2918 | Accuracy - EVAL: 95.54
+Epoche 13/300 | Loss - TRAIN: 0.3707 | Accuracy - TRAIN: 87.29% | Loss - EVAL 0.2642 | Accuracy - EVAL: 96.28
+Epoche 14/300 | Loss - TRAIN: 0.3478 | Accuracy - TRAIN: 88.04% | Loss - EVAL 0.2551 | Accuracy - EVAL: 95.25
+Epoche 15/300 | Loss - TRAIN: 0.3295 | Accuracy - TRAIN: 88.71% | Loss - EVAL 0.2504 | Accuracy - EVAL: 94.25
+Epoche 16/300 | Loss - TRAIN: 0.3111 | Accuracy - TRAIN: 89.53% | Loss - EVAL 0.2179 | Accuracy - EVAL: 95.87
+Epoche 17/300 | Loss - TRAIN: 0.2933 | Accuracy - TRAIN: 90.28% | Loss - EVAL 0.1906 | Accuracy - EVAL: 97.01
+Epoche 18/300 | Loss - TRAIN: 0.2789 | Accuracy - TRAIN: 90.73% | Loss - EVAL 0.2047 | Accuracy - EVAL: 95.65
+EARLY STOPPING wird eingeleitet.
+Epoche 19/300 | Loss - TRAIN: 0.2676 | Accuracy - TRAIN: 91.30% | Loss - EVAL 0.1917 | Accuracy - EVAL: 95.95
+Epoche 20/300 | Loss - TRAIN: 0.2549 | Accuracy - TRAIN: 91.80% | Loss - EVAL 0.1708 | Accuracy - EVAL: 96.72
+Epoche 21/300 | Loss - TRAIN: 0.2454 | Accuracy - TRAIN: 92.13% | Loss - EVAL 0.1528 | Accuracy - EVAL: 97.94
+Epoche 22/300 | Loss - TRAIN: 0.2310 | Accuracy - TRAIN: 92.74% | Loss - EVAL 0.1385 | Accuracy - EVAL: 98.01
+Epoche 23/300 | Loss - TRAIN: 0.2224 | Accuracy - TRAIN: 93.22% | Loss - EVAL 0.1426 | Accuracy - EVAL: 98.16
+EARLY STOPPING wird eingeleitet.
+Epoche 24/300 | Loss - TRAIN: 0.2170 | Accuracy - TRAIN: 93.12% | Loss - EVAL 0.1392 | Accuracy - EVAL: 97.71
+Epoche 25/300 | Loss - TRAIN: 0.2119 | Accuracy - TRAIN: 93.47% | Loss - EVAL 0.1262 | Accuracy - EVAL: 98.27
+Epoche 26/300 | Loss - TRAIN: 0.1985 | Accuracy - TRAIN: 94.09% | Loss - EVAL 0.1169 | Accuracy - EVAL: 98.34
+Epoche 27/300 | Loss - TRAIN: 0.1918 | Accuracy - TRAIN: 94.34% | Loss - EVAL 0.1140 | Accuracy - EVAL: 98.34
+Epoche 28/300 | Loss - TRAIN: 0.1795 | Accuracy - TRAIN: 94.52% | Loss - EVAL 0.1118 | Accuracy - EVAL: 98.30
+Epoche 29/300 | Loss - TRAIN: 0.1758 | Accuracy - TRAIN: 94.93% | Loss - EVAL 0.1048 | Accuracy - EVAL: 98.42
+Epoche 30/300 | Loss - TRAIN: 0.1692 | Accuracy - TRAIN: 95.10% | Loss - EVAL 0.1104 | Accuracy - EVAL: 97.94
+EARLY STOPPING wird eingeleitet.
+Epoche 31/300 | Loss - TRAIN: 0.1629 | Accuracy - TRAIN: 95.28% | Loss - EVAL 0.0976 | Accuracy - EVAL: 98.42
+Epoche 32/300 | Loss - TRAIN: 0.1642 | Accuracy - TRAIN: 95.21% | Loss - EVAL 0.0980 | Accuracy - EVAL: 98.49
+Epoche 33/300 | Loss - TRAIN: 0.1547 | Accuracy - TRAIN: 95.38% | Loss - EVAL 0.1008 | Accuracy - EVAL: 98.30
+EARLY STOPPING wird eingeleitet.
+Epoche 34/300 | Loss - TRAIN: 0.1497 | Accuracy - TRAIN: 95.70% | Loss - EVAL 0.0995 | Accuracy - EVAL: 98.45
+Epoche 35/300 | Loss - TRAIN: 0.1443 | Accuracy - TRAIN: 95.77% | Loss - EVAL 0.0872 | Accuracy - EVAL: 98.82
+Epoche 36/300 | Loss - TRAIN: 0.1404 | Accuracy - TRAIN: 95.99% | Loss - EVAL 0.0840 | Accuracy - EVAL: 98.67
+Epoche 37/300 | Loss - TRAIN: 0.1368 | Accuracy - TRAIN: 96.08% | Loss - EVAL 0.0905 | Accuracy - EVAL: 98.60
+EARLY STOPPING wird eingeleitet.
+Epoche 38/300 | Loss - TRAIN: 0.1344 | Accuracy - TRAIN: 96.13% | Loss - EVAL 0.0871 | Accuracy - EVAL: 98.67
+Epoche 39/300 | Loss - TRAIN: 0.1359 | Accuracy - TRAIN: 95.96% | Loss - EVAL 0.0811 | Accuracy - EVAL: 98.71
+Epoche 40/300 | Loss - TRAIN: 0.1278 | Accuracy - TRAIN: 96.37% | Loss - EVAL 0.0892 | Accuracy - EVAL: 98.34
+LR gesenkt auf 5e-05
+EARLY STOPPING wird eingeleitet.
+Epoche 41/300 | Loss - TRAIN: 0.1181 | Accuracy - TRAIN: 96.82% | Loss - EVAL 0.0749 | Accuracy - EVAL: 98.86
+Epoche 42/300 | Loss - TRAIN: 0.1155 | Accuracy - TRAIN: 96.83% | Loss - EVAL 0.0825 | Accuracy - EVAL: 98.71
+EARLY STOPPING wird eingeleitet.
+Epoche 43/300 | Loss - TRAIN: 0.1096 | Accuracy - TRAIN: 97.14% | Loss - EVAL 0.0758 | Accuracy - EVAL: 98.75
+Epoche 44/300 | Loss - TRAIN: 0.1091 | Accuracy - TRAIN: 97.17% | Loss - EVAL 0.0690 | Accuracy - EVAL: 99.12
+Epoche 45/300 | Loss - TRAIN: 0.1066 | Accuracy - TRAIN: 97.01% | Loss - EVAL 0.0692 | Accuracy - EVAL: 99.04
+EARLY STOPPING wird eingeleitet.
+Epoche 46/300 | Loss - TRAIN: 0.1061 | Accuracy - TRAIN: 97.05% | Loss - EVAL 0.0679 | Accuracy - EVAL: 99.04
+LR gesenkt auf 2.5e-05
+Epoche 47/300 | Loss - TRAIN: 0.1046 | Accuracy - TRAIN: 97.31% | Loss - EVAL 0.0671 | Accuracy - EVAL: 98.89
+Epoche 48/300 | Loss - TRAIN: 0.1042 | Accuracy - TRAIN: 97.21% | Loss - EVAL 0.0649 | Accuracy - EVAL: 99.08
+Epoche 49/300 | Loss - TRAIN: 0.0972 | Accuracy - TRAIN: 97.40% | Loss - EVAL 0.0703 | Accuracy - EVAL: 99.00
+EARLY STOPPING wird eingeleitet.
+Epoche 50/300 | Loss - TRAIN: 0.0990 | Accuracy - TRAIN: 97.53% | Loss - EVAL 0.0665 | Accuracy - EVAL: 99.04
+Epoche 51/300 | Loss - TRAIN: 0.0985 | Accuracy - TRAIN: 97.36% | Loss - EVAL 0.0651 | Accuracy - EVAL: 99.04
+Epoche 52/300 | Loss - TRAIN: 0.0957 | Accuracy - TRAIN: 97.44% | Loss - EVAL 0.0721 | Accuracy - EVAL: 99.08
+EARLY STOPPING wird eingeleitet.
+Epoche 53/300 | Loss - TRAIN: 0.0951 | Accuracy - TRAIN: 97.44% | Loss - EVAL 0.0678 | Accuracy - EVAL: 99.08
+LR gesenkt auf 1.25e-05
+Epoche 54/300 | Loss - TRAIN: 0.0919 | Accuracy - TRAIN: 97.60% | Loss - EVAL 0.0654 | Accuracy - EVAL: 99.00
+Epoche 55/300 | Loss - TRAIN: 0.0945 | Accuracy - TRAIN: 97.57% | Loss - EVAL 0.0634 | Accuracy - EVAL: 99.12
+Epoche 56/300 | Loss - TRAIN: 0.0884 | Accuracy - TRAIN: 97.73% | Loss - EVAL 0.0642 | Accuracy - EVAL: 99.00
+EARLY STOPPING wird eingeleitet.
+Epoche 57/300 | Loss - TRAIN: 0.0926 | Accuracy - TRAIN: 97.66% | Loss - EVAL 0.0599 | Accuracy - EVAL: 99.04
+Epoche 58/300 | Loss - TRAIN: 0.0916 | Accuracy - TRAIN: 97.62% | Loss - EVAL 0.0609 | Accuracy - EVAL: 99.19
+LR gesenkt auf 6.25e-06
+EARLY STOPPING wird eingeleitet.
+Epoche 59/300 | Loss - TRAIN: 0.0889 | Accuracy - TRAIN: 97.79% | Loss - EVAL 0.0595 | Accuracy - EVAL: 99.00
+Epoche 60/300 | Loss - TRAIN: 0.0909 | Accuracy - TRAIN: 97.76% | Loss - EVAL 0.0619 | Accuracy - EVAL: 98.97
+Epoche 61/300 | Loss - TRAIN: 0.0909 | Accuracy - TRAIN: 97.64% | Loss - EVAL 0.0601 | Accuracy - EVAL: 99.26
+Epoche 62/300 | Loss - TRAIN: 0.0877 | Accuracy - TRAIN: 97.93% | Loss - EVAL 0.0595 | Accuracy - EVAL: 99.15
+Epoche 63/300 | Loss - TRAIN: 0.0879 | Accuracy - TRAIN: 97.86% | Loss - EVAL 0.0598 | Accuracy - EVAL: 99.12
+LR gesenkt auf 3.125e-06
+Epoche 64/300 | Loss - TRAIN: 0.0877 | Accuracy - TRAIN: 97.81% | Loss - EVAL 0.0620 | Accuracy - EVAL: 99.12
+EARLY STOPPING wird eingeleitet.
+Epoche 65/300 | Loss - TRAIN: 0.0859 | Accuracy - TRAIN: 97.84% | Loss - EVAL 0.0619 | Accuracy - EVAL: 99.04
+Epoche 66/300 | Loss - TRAIN: 0.0868 | Accuracy - TRAIN: 97.80% | Loss - EVAL 0.0616 | Accuracy - EVAL: 99.00
+Epoche 67/300 | Loss - TRAIN: 0.0886 | Accuracy - TRAIN: 97.78% | Loss - EVAL 0.0598 | Accuracy - EVAL: 99.08
+Epoche 68/300 | Loss - TRAIN: 0.0870 | Accuracy - TRAIN: 97.82% | Loss - EVAL 0.0624 | Accuracy - EVAL: 99.08
+LR gesenkt auf 1.5625e-06
+EARLY STOPPING wird eingeleitet.
+Epoche 69/300 | Loss - TRAIN: 0.0864 | Accuracy - TRAIN: 97.87% | Loss - EVAL 0.0608 | Accuracy - EVAL: 99.12
+Epoche 70/300 | Loss - TRAIN: 0.0877 | Accuracy - TRAIN: 97.76% | Loss - EVAL 0.0604 | Accuracy - EVAL: 99.08
+Epoche 71/300 | Loss - TRAIN: 0.0875 | Accuracy - TRAIN: 97.79% | Loss - EVAL 0.0597 | Accuracy - EVAL: 99.12
+Epoche 72/300 | Loss - TRAIN: 0.0885 | Accuracy - TRAIN: 97.76% | Loss - EVAL 0.0613 | Accuracy - EVAL: 99.04
+Epoche 73/300 | Loss - TRAIN: 0.0902 | Accuracy - TRAIN: 97.67% | Loss - EVAL 0.0612 | Accuracy - EVAL: 99.19
+LR gesenkt auf 7.8125e-07
+Epoche 74/300 | Loss - TRAIN: 0.0884 | Accuracy - TRAIN: 97.73% | Loss - EVAL 0.0618 | Accuracy - EVAL: 98.97
+EARLY STOPPING wird eingeleitet.
+Epoche 75/300 | Loss - TRAIN: 0.0861 | Accuracy - TRAIN: 97.80% | Loss - EVAL 0.0599 | Accuracy - EVAL: 99.23
+Epoche 76/300 | Loss - TRAIN: 0.0867 | Accuracy - TRAIN: 97.77% | Loss - EVAL 0.0639 | Accuracy - EVAL: 98.82
+Epoche 77/300 | Loss - TRAIN: 0.0855 | Accuracy - TRAIN: 97.88% | Loss - EVAL 0.0609 | Accuracy - EVAL: 99.04
+Epoche 78/300 | Loss - TRAIN: 0.0902 | Accuracy - TRAIN: 97.64% | Loss - EVAL 0.0618 | Accuracy - EVAL: 98.89
+LR gesenkt auf 3.90625e-07
+Epoche 79/300 | Loss - TRAIN: 0.0896 | Accuracy - TRAIN: 97.82% | Loss - EVAL 0.0619 | Accuracy - EVAL: 99.08
+EARLY STOPPING wird eingeleitet.
+Epoche 80/300 | Loss - TRAIN: 0.0868 | Accuracy - TRAIN: 97.87% | Loss - EVAL 0.0592 | Accuracy - EVAL: 99.12
+Epoche 81/300 | Loss - TRAIN: 0.0880 | Accuracy - TRAIN: 97.76% | Loss - EVAL 0.0628 | Accuracy - EVAL: 99.08
+Epoche 82/300 | Loss - TRAIN: 0.0859 | Accuracy - TRAIN: 97.81% | Loss - EVAL 0.0614 | Accuracy - EVAL: 99.12
+Epoche 83/300 | Loss - TRAIN: 0.0868 | Accuracy - TRAIN: 97.83% | Loss - EVAL 0.0615 | Accuracy - EVAL: 99.08
+LR gesenkt auf 1.953125e-07
+Epoche 84/300 | Loss - TRAIN: 0.0875 | Accuracy - TRAIN: 97.93% | Loss - EVAL 0.0611 | Accuracy - EVAL: 99.15
+Epoche 85/300 | Loss - TRAIN: 0.0878 | Accuracy - TRAIN: 97.78% | Loss - EVAL 0.0603 | Accuracy - EVAL: 99.08
+Epoche 86/300 | Loss - TRAIN: 0.0866 | Accuracy - TRAIN: 97.89% | Loss - EVAL 0.0598 | Accuracy - EVAL: 99.04
+Epoche 87/300 | Loss - TRAIN: 0.0864 | Accuracy - TRAIN: 97.82% | Loss - EVAL 0.0622 | Accuracy - EVAL: 98.89
+EARLY STOPPING wird eingeleitet.
+Epoche 88/300 | Loss - TRAIN: 0.0875 | Accuracy - TRAIN: 97.74% | Loss - EVAL 0.0577 | Accuracy - EVAL: 99.08
+LR gesenkt auf 9.765625e-08
+Epoche 89/300 | Loss - TRAIN: 0.0874 | Accuracy - TRAIN: 97.85% | Loss - EVAL 0.0613 | Accuracy - EVAL: 98.97
+EARLY STOPPING wird eingeleitet.
+Epoche 90/300 | Loss - TRAIN: 0.0881 | Accuracy - TRAIN: 97.79% | Loss - EVAL 0.0589 | Accuracy - EVAL: 99.23
+Epoche 91/300 | Loss - TRAIN: 0.0874 | Accuracy - TRAIN: 97.85% | Loss - EVAL 0.0569 | Accuracy - EVAL: 99.12
+Epoche 92/300 | Loss - TRAIN: 0.0854 | Accuracy - TRAIN: 97.83% | Loss - EVAL 0.0619 | Accuracy - EVAL: 99.04
+EARLY STOPPING wird eingeleitet.
+Epoche 93/300 | Loss - TRAIN: 0.0876 | Accuracy - TRAIN: 97.77% | Loss - EVAL 0.0599 | Accuracy - EVAL: 99.15
+LR gesenkt auf 4.8828125e-08
+Epoche 94/300 | Loss - TRAIN: 0.0840 | Accuracy - TRAIN: 97.92% | Loss - EVAL 0.0593 | Accuracy - EVAL: 99.12
+Epoche 95/300 | Loss - TRAIN: 0.0874 | Accuracy - TRAIN: 97.91% | Loss - EVAL 0.0593 | Accuracy - EVAL: 99.19
+Epoche 96/300 | Loss - TRAIN: 0.0883 | Accuracy - TRAIN: 97.71% | Loss - EVAL 0.0610 | Accuracy - EVAL: 99.12
+Epoche 97/300 | Loss - TRAIN: 0.0853 | Accuracy - TRAIN: 97.83% | Loss - EVAL 0.0585 | Accuracy - EVAL: 98.97
+Epoche 98/300 | Loss - TRAIN: 0.0862 | Accuracy - TRAIN: 97.82% | Loss - EVAL 0.0584 | Accuracy - EVAL: 99.12
+LR gesenkt auf 2.44140625e-08
+Epoche 99/300 | Loss - TRAIN: 0.0880 | Accuracy - TRAIN: 97.71% | Loss - EVAL 0.0715 | Accuracy - EVAL: 99.04
+Epoche 100/300 | Loss - TRAIN: 0.0885 | Accuracy - TRAIN: 97.77% | Loss - EVAL 0.0604 | Accuracy - EVAL: 99.12
+Epoche 101/300 | Loss - TRAIN: 0.0856 | Accuracy - TRAIN: 97.79% | Loss - EVAL 0.0598 | Accuracy - EVAL: 99.19
+Epoche 102/300 | Loss - TRAIN: 0.0882 | Accuracy - TRAIN: 97.74% | Loss - EVAL 0.0612 | Accuracy - EVAL: 99.12
+Epoche 103/300 | Loss - TRAIN: 0.0875 | Accuracy - TRAIN: 97.82% | Loss - EVAL 0.0610 | Accuracy - EVAL: 99.12
+LR gesenkt auf 1.220703125e-08
+Epoche 104/300 | Loss - TRAIN: 0.0877 | Accuracy - TRAIN: 97.68% | Loss - EVAL 0.0610 | Accuracy - EVAL: 99.00
+Epoche 105/300 | Loss - TRAIN: 0.0880 | Accuracy - TRAIN: 97.83% | Loss - EVAL 0.0589 | Accuracy - EVAL: 99.08
+Epoche 106/300 | Loss - TRAIN: 0.0888 | Accuracy - TRAIN: 97.81% | Loss - EVAL 0.0616 | Accuracy - EVAL: 98.97
+Epoche 107/300 | Loss - TRAIN: 0.0854 | Accuracy - TRAIN: 97.89% | Loss - EVAL 0.0612 | Accuracy - EVAL: 99.12
+Epoche 108/300 | Loss - TRAIN: 0.0862 | Accuracy - TRAIN: 97.80% | Loss - EVAL 0.0631 | Accuracy - EVAL: 99.00
+LR gesenkt auf 6.103515625e-09
+Epoche 109/300 | Loss - TRAIN: 0.0886 | Accuracy - TRAIN: 97.76% | Loss - EVAL 0.0608 | Accuracy - EVAL: 98.89
+Epoche 110/300 | Loss - TRAIN: 0.0846 | Accuracy - TRAIN: 97.99% | Loss - EVAL 0.0609 | Accuracy - EVAL: 98.97
+EARLY STOPPING wird eingeleitet.
+Epoche 111/300 | Loss - TRAIN: 0.0901 | Accuracy - TRAIN: 97.72% | Loss - EVAL 0.0604 | Accuracy - EVAL: 98.97
+Epoche 112/300 | Loss - TRAIN: 0.0875 | Accuracy - TRAIN: 97.74% | Loss - EVAL 0.0588 | Accuracy - EVAL: 99.04
+Epoche 113/300 | Loss - TRAIN: 0.0881 | Accuracy - TRAIN: 97.77% | Loss - EVAL 0.0595 | Accuracy - EVAL: 99.15
+LR gesenkt auf 3.0517578125e-09
+Epoche 114/300 | Loss - TRAIN: 0.0874 | Accuracy - TRAIN: 97.78% | Loss - EVAL 0.0594 | Accuracy - EVAL: 99.04
+Epoche 115/300 | Loss - TRAIN: 0.0861 | Accuracy - TRAIN: 97.90% | Loss - EVAL 0.0605 | Accuracy - EVAL: 99.12
+EARLY STOPPING wird eingeleitet.
+Epoche 116/300 | Loss - TRAIN: 0.0874 | Accuracy - TRAIN: 97.79% | Loss - EVAL 0.0669 | Accuracy - EVAL: 99.08
+Epoche 117/300 | Loss - TRAIN: 0.0851 | Accuracy - TRAIN: 97.87% | Loss - EVAL 0.0598 | Accuracy - EVAL: 99.04
+Epoche 118/300 | Loss - TRAIN: 0.0879 | Accuracy - TRAIN: 97.79% | Loss - EVAL 0.0620 | Accuracy - EVAL: 98.86
+LR gesenkt auf 1.52587890625e-09
+Epoche 119/300 | Loss - TRAIN: 0.0841 | Accuracy - TRAIN: 97.82% | Loss - EVAL 0.0617 | Accuracy - EVAL: 99.12
+Epoche 120/300 | Loss - TRAIN: 0.0884 | Accuracy - TRAIN: 97.68% | Loss - EVAL 0.0597 | Accuracy - EVAL: 99.19
+Epoche 121/300 | Loss - TRAIN: 0.0882 | Accuracy - TRAIN: 97.86% | Loss - EVAL 0.0613 | Accuracy - EVAL: 98.93
+EARLY STOPPING wird eingeleitet.
+Epoche 122/300 | Loss - TRAIN: 0.0874 | Accuracy - TRAIN: 97.85% | Loss - EVAL 0.0607 | Accuracy - EVAL: 99.19
+Epoche 123/300 | Loss - TRAIN: 0.0860 | Accuracy - TRAIN: 97.84% | Loss - EVAL 0.0620 | Accuracy - EVAL: 98.86
+LR gesenkt auf 7.62939453125e-10
+EARLY STOPPING wird eingeleitet.
+Epoche 124/300 | Loss - TRAIN: 0.0844 | Accuracy - TRAIN: 97.90% | Loss - EVAL 0.0622 | Accuracy - EVAL: 99.00
+EARLY STOPPING wird eingeleitet.
+Epoche 125/300 | Loss - TRAIN: 0.0875 | Accuracy - TRAIN: 97.95% | Loss - EVAL 0.0610 | Accuracy - EVAL: 99.04
+Epoche 126/300 | Loss - TRAIN: 0.0857 | Accuracy - TRAIN: 97.74% | Loss - EVAL 0.0610 | Accuracy - EVAL: 99.12
+EARLY STOPPING wird eingeleitet.
+Epoche 127/300 | Loss - TRAIN: 0.0872 | Accuracy - TRAIN: 97.78% | Loss - EVAL 0.0604 | Accuracy - EVAL: 99.12
+Epoche 128/300 | Loss - TRAIN: 0.0892 | Accuracy - TRAIN: 97.84% | Loss - EVAL 0.0588 | Accuracy - EVAL: 99.23
+LR gesenkt auf 3.814697265625e-10
+Epoche 129/300 | Loss - TRAIN: 0.0858 | Accuracy - TRAIN: 97.84% | Loss - EVAL 0.0625 | Accuracy - EVAL: 99.00
+EARLY STOPPING wird eingeleitet.
+Epoche 130/300 | Loss - TRAIN: 0.0893 | Accuracy - TRAIN: 97.75% | Loss - EVAL 0.0599 | Accuracy - EVAL: 99.04
+Epoche 131/300 | Loss - TRAIN: 0.0867 | Accuracy - TRAIN: 97.73% | Loss - EVAL 0.0604 | Accuracy - EVAL: 99.08
+EARLY STOPPING wird eingeleitet.
+Epoche 132/300 | Loss - TRAIN: 0.0850 | Accuracy - TRAIN: 97.87% | Loss - EVAL 0.0602 | Accuracy - EVAL: 99.00
+Epoche 133/300 | Loss - TRAIN: 0.0876 | Accuracy - TRAIN: 97.85% | Loss - EVAL 0.0627 | Accuracy - EVAL: 99.04
+LR gesenkt auf 1.9073486328125e-10
+Epoche 134/300 | Loss - TRAIN: 0.0878 | Accuracy - TRAIN: 97.77% | Loss - EVAL 0.0583 | Accuracy - EVAL: 99.08
+Epoche 135/300 | Loss - TRAIN: 0.0899 | Accuracy - TRAIN: 97.71% | Loss - EVAL 0.0610 | Accuracy - EVAL: 99.08
+Epoche 136/300 | Loss - TRAIN: 0.0869 | Accuracy - TRAIN: 97.89% | Loss - EVAL 0.0613 | Accuracy - EVAL: 99.23
+EARLY STOPPING wird eingeleitet.
+Epoche 137/300 | Loss - TRAIN: 0.0889 | Accuracy - TRAIN: 97.73% | Loss - EVAL 0.0611 | Accuracy - EVAL: 98.97
+Epoche 138/300 | Loss - TRAIN: 0.0885 | Accuracy - TRAIN: 97.74% | Loss - EVAL 0.0600 | Accuracy - EVAL: 99.12
+LR gesenkt auf 9.5367431640625e-11
+Epoche 139/300 | Loss - TRAIN: 0.0865 | Accuracy - TRAIN: 97.78% | Loss - EVAL 0.0606 | Accuracy - EVAL: 99.04
+EARLY STOPPING wird eingeleitet.
+Epoche 140/300 | Loss - TRAIN: 0.0851 | Accuracy - TRAIN: 97.83% | Loss - EVAL 0.0588 | Accuracy - EVAL: 99.12
+Epoche 141/300 | Loss - TRAIN: 0.0883 | Accuracy - TRAIN: 97.59% | Loss - EVAL 0.0605 | Accuracy - EVAL: 99.15
+Epoche 142/300 | Loss - TRAIN: 0.0864 | Accuracy - TRAIN: 97.94% | Loss - EVAL 0.0609 | Accuracy - EVAL: 99.19
+EARLY STOPPING wird eingeleitet.
+Epoche 143/300 | Loss - TRAIN: 0.0872 | Accuracy - TRAIN: 97.88% | Loss - EVAL 0.0624 | Accuracy - EVAL: 98.97
+LR gesenkt auf 4.76837158203125e-11
+Epoche 144/300 | Loss - TRAIN: 0.0860 | Accuracy - TRAIN: 97.74% | Loss - EVAL 0.0618 | Accuracy - EVAL: 99.12
+Epoche 145/300 | Loss - TRAIN: 0.0874 | Accuracy - TRAIN: 97.83% | Loss - EVAL 0.0604 | Accuracy - EVAL: 99.12
+Epoche 146/300 | Loss - TRAIN: 0.0865 | Accuracy - TRAIN: 97.76% | Loss - EVAL 0.0576 | Accuracy - EVAL: 99.12
+Epoche 147/300 | Loss - TRAIN: 0.0873 | Accuracy - TRAIN: 97.83% | Loss - EVAL 0.0605 | Accuracy - EVAL: 99.12
+Epoche 148/300 | Loss - TRAIN: 0.0883 | Accuracy - TRAIN: 97.77% | Loss - EVAL 0.0598 | Accuracy - EVAL: 98.97
+LR gesenkt auf 2.384185791015625e-11
+Epoche 149/300 | Loss - TRAIN: 0.0873 | Accuracy - TRAIN: 97.72% | Loss - EVAL 0.0586 | Accuracy - EVAL: 99.19
+Epoche 150/300 | Loss - TRAIN: 0.0867 | Accuracy - TRAIN: 97.71% | Loss - EVAL 0.0591 | Accuracy - EVAL: 99.15
+EARLY STOPPING wird eingeleitet.
+Epoche 151/300 | Loss - TRAIN: 0.0865 | Accuracy - TRAIN: 97.76% | Loss - EVAL 0.0612 | Accuracy - EVAL: 99.04
+EARLY STOPPING wird eingeleitet.
+Epoche 152/300 | Loss - TRAIN: 0.0860 | Accuracy - TRAIN: 97.80% | Loss - EVAL 0.0594 | Accuracy - EVAL: 98.97
+Epoche 153/300 | Loss - TRAIN: 0.0860 | Accuracy - TRAIN: 97.89% | Loss - EVAL 0.0620 | Accuracy - EVAL: 99.19
+LR gesenkt auf 1.1920928955078126e-11
+EARLY STOPPING wird eingeleitet.
+Epoche 154/300 | Loss - TRAIN: 0.0863 | Accuracy - TRAIN: 97.87% | Loss - EVAL 0.0600 | Accuracy - EVAL: 99.00
+Epoche 155/300 | Loss - TRAIN: 0.0891 | Accuracy - TRAIN: 97.73% | Loss - EVAL 0.0602 | Accuracy - EVAL: 99.04
+Epoche 156/300 | Loss - TRAIN: 0.0879 | Accuracy - TRAIN: 97.75% | Loss - EVAL 0.0603 | Accuracy - EVAL: 99.04
+EARLY STOPPING wird eingeleitet.
+Epoche 157/300 | Loss - TRAIN: 0.0884 | Accuracy - TRAIN: 97.79% | Loss - EVAL 0.0673 | Accuracy - EVAL: 99.08
+Epoche 158/300 | Loss - TRAIN: 0.0889 | Accuracy - TRAIN: 97.76% | Loss - EVAL 0.0599 | Accuracy - EVAL: 99.00
+LR gesenkt auf 5.960464477539063e-12
+Epoche 159/300 | Loss - TRAIN: 0.0846 | Accuracy - TRAIN: 97.81% | Loss - EVAL 0.0621 | Accuracy - EVAL: 99.00
+EARLY STOPPING wird eingeleitet.
+Epoche 160/300 | Loss - TRAIN: 0.0887 | Accuracy - TRAIN: 97.71% | Loss - EVAL 0.0592 | Accuracy - EVAL: 99.04
+Epoche 161/300 | Loss - TRAIN: 0.0858 | Accuracy - TRAIN: 97.95% | Loss - EVAL 0.0615 | Accuracy - EVAL: 99.15
+EARLY STOPPING wird eingeleitet.
+Epoche 162/300 | Loss - TRAIN: 0.0875 | Accuracy - TRAIN: 97.66% | Loss - EVAL 0.0572 | Accuracy - EVAL: 99.12
+Epoche 163/300 | Loss - TRAIN: 0.0881 | Accuracy - TRAIN: 97.74% | Loss - EVAL 0.0629 | Accuracy - EVAL: 99.08
+LR gesenkt auf 2.9802322387695314e-12
+Epoche 164/300 | Loss - TRAIN: 0.0874 | Accuracy - TRAIN: 97.67% | Loss - EVAL 0.0595 | Accuracy - EVAL: 99.08
+Epoche 165/300 | Loss - TRAIN: 0.0852 | Accuracy - TRAIN: 97.82% | Loss - EVAL 0.0596 | Accuracy - EVAL: 99.19
+EARLY STOPPING wird eingeleitet.
+Epoche 166/300 | Loss - TRAIN: 0.0860 | Accuracy - TRAIN: 97.91% | Loss - EVAL 0.0577 | Accuracy - EVAL: 99.08
+Epoche 167/300 | Loss - TRAIN: 0.0848 | Accuracy - TRAIN: 97.87% | Loss - EVAL 0.0610 | Accuracy - EVAL: 99.12
+EARLY STOPPING wird eingeleitet.
+Epoche 168/300 | Loss - TRAIN: 0.0887 | Accuracy - TRAIN: 97.75% | Loss - EVAL 0.0612 | Accuracy - EVAL: 99.15
+LR gesenkt auf 1.4901161193847657e-12
+Epoche 169/300 | Loss - TRAIN: 0.0837 | Accuracy - TRAIN: 97.97% | Loss - EVAL 0.0611 | Accuracy - EVAL: 99.04
+Epoche 170/300 | Loss - TRAIN: 0.0872 | Accuracy - TRAIN: 97.77% | Loss - EVAL 0.0625 | Accuracy - EVAL: 99.04
+Epoche 171/300 | Loss - TRAIN: 0.0849 | Accuracy - TRAIN: 97.82% | Loss - EVAL 0.0607 | Accuracy - EVAL: 99.08
+Epoche 172/300 | Loss - TRAIN: 0.0912 | Accuracy - TRAIN: 97.63% | Loss - EVAL 0.0662 | Accuracy - EVAL: 99.08
+Epoche 173/300 | Loss - TRAIN: 0.0844 | Accuracy - TRAIN: 97.92% | Loss - EVAL 0.0600 | Accuracy - EVAL: 98.97
+LR gesenkt auf 7.450580596923828e-13
+Epoche 174/300 | Loss - TRAIN: 0.0866 | Accuracy - TRAIN: 97.71% | Loss - EVAL 0.0611 | Accuracy - EVAL: 99.15
+Epoche 175/300 | Loss - TRAIN: 0.0858 | Accuracy - TRAIN: 97.91% | Loss - EVAL 0.0612 | Accuracy - EVAL: 98.89
+EARLY STOPPING wird eingeleitet.
+Epoche 176/300 | Loss - TRAIN: 0.0880 | Accuracy - TRAIN: 97.71% | Loss - EVAL 0.0598 | Accuracy - EVAL: 99.23
+Epoche 177/300 | Loss - TRAIN: 0.0851 | Accuracy - TRAIN: 97.91% | Loss - EVAL 0.0595 | Accuracy - EVAL: 99.08
+Epoche 178/300 | Loss - TRAIN: 0.0864 | Accuracy - TRAIN: 97.72% | Loss - EVAL 0.0589 | Accuracy - EVAL: 99.19
+LR gesenkt auf 3.725290298461914e-13
+Epoche 179/300 | Loss - TRAIN: 0.0867 | Accuracy - TRAIN: 97.76% | Loss - EVAL 0.0619 | Accuracy - EVAL: 98.93
+Epoche 180/300 | Loss - TRAIN: 0.0877 | Accuracy - TRAIN: 97.78% | Loss - EVAL 0.0599 | Accuracy - EVAL: 99.15
+Epoche 181/300 | Loss - TRAIN: 0.0898 | Accuracy - TRAIN: 97.82% | Loss - EVAL 0.0605 | Accuracy - EVAL: 99.15
+Epoche 182/300 | Loss - TRAIN: 0.0882 | Accuracy - TRAIN: 97.85% | Loss - EVAL 0.0603 | Accuracy - EVAL: 99.08
+Epoche 183/300 | Loss - TRAIN: 0.0864 | Accuracy - TRAIN: 97.78% | Loss - EVAL 0.0616 | Accuracy - EVAL: 99.08
+LR gesenkt auf 1.862645149230957e-13
+EARLY STOPPING wird eingeleitet.
+Epoche 184/300 | Loss - TRAIN: 0.0871 | Accuracy - TRAIN: 97.77% | Loss - EVAL 0.0606 | Accuracy - EVAL: 98.93
+Epoche 185/300 | Loss - TRAIN: 0.0870 | Accuracy - TRAIN: 97.78% | Loss - EVAL 0.0617 | Accuracy - EVAL: 99.00
+EARLY STOPPING wird eingeleitet.
+Epoche 186/300 | Loss - TRAIN: 0.0857 | Accuracy - TRAIN: 97.78% | Loss - EVAL 0.0590 | Accuracy - EVAL: 99.26
+Epoche 187/300 | Loss - TRAIN: 0.0859 | Accuracy - TRAIN: 97.82% | Loss - EVAL 0.0602 | Accuracy - EVAL: 99.00
+Epoche 188/300 | Loss - TRAIN: 0.0873 | Accuracy - TRAIN: 97.73% | Loss - EVAL 0.0622 | Accuracy - EVAL: 99.08
+LR gesenkt auf 9.313225746154786e-14
+Epoche 189/300 | Loss - TRAIN: 0.0873 | Accuracy - TRAIN: 97.80% | Loss - EVAL 0.0594 | Accuracy - EVAL: 99.00
+Epoche 190/300 | Loss - TRAIN: 0.0867 | Accuracy - TRAIN: 97.86% | Loss - EVAL 0.0607 | Accuracy - EVAL: 99.08
+EARLY STOPPING wird eingeleitet.
+Epoche 191/300 | Loss - TRAIN: 0.0864 | Accuracy - TRAIN: 97.77% | Loss - EVAL 0.0586 | Accuracy - EVAL: 99.12
+Epoche 192/300 | Loss - TRAIN: 0.0851 | Accuracy - TRAIN: 97.83% | Loss - EVAL 0.0612 | Accuracy - EVAL: 98.97
+EARLY STOPPING wird eingeleitet.
+Epoche 193/300 | Loss - TRAIN: 0.0862 | Accuracy - TRAIN: 97.83% | Loss - EVAL 0.0618 | Accuracy - EVAL: 99.00
+LR gesenkt auf 4.656612873077393e-14
+Epoche 194/300 | Loss - TRAIN: 0.0878 | Accuracy - TRAIN: 97.85% | Loss - EVAL 0.0595 | Accuracy - EVAL: 99.12
+Epoche 195/300 | Loss - TRAIN: 0.0891 | Accuracy - TRAIN: 97.74% | Loss - EVAL 0.0614 | Accuracy - EVAL: 99.08
+Epoche 196/300 | Loss - TRAIN: 0.0890 | Accuracy - TRAIN: 97.82% | Loss - EVAL 0.0603 | Accuracy - EVAL: 99.15
+Epoche 197/300 | Loss - TRAIN: 0.0868 | Accuracy - TRAIN: 97.86% | Loss - EVAL 0.0596 | Accuracy - EVAL: 99.12
+Epoche 198/300 | Loss - TRAIN: 0.0863 | Accuracy - TRAIN: 97.78% | Loss - EVAL 0.0597 | Accuracy - EVAL: 99.15
+LR gesenkt auf 2.3283064365386964e-14
+EARLY STOPPING wird eingeleitet.
+Epoche 199/300 | Loss - TRAIN: 0.0902 | Accuracy - TRAIN: 97.63% | Loss - EVAL 0.0602 | Accuracy - EVAL: 99.08
+Epoche 200/300 | Loss - TRAIN: 0.0864 | Accuracy - TRAIN: 97.89% | Loss - EVAL 0.0611 | Accuracy - EVAL: 99.15
+EARLY STOPPING wird eingeleitet.
+Epoche 201/300 | Loss - TRAIN: 0.0854 | Accuracy - TRAIN: 97.95% | Loss - EVAL 0.0599 | Accuracy - EVAL: 99.00
+Epoche 202/300 | Loss - TRAIN: 0.0858 | Accuracy - TRAIN: 97.92% | Loss - EVAL 0.0601 | Accuracy - EVAL: 98.97
+Epoche 203/300 | Loss - TRAIN: 0.0861 | Accuracy - TRAIN: 97.86% | Loss - EVAL 0.0612 | Accuracy - EVAL: 99.15
+LR gesenkt auf 1.1641532182693482e-14
+Epoche 204/300 | Loss - TRAIN: 0.0859 | Accuracy - TRAIN: 97.88% | Loss - EVAL 0.0638 | Accuracy - EVAL: 99.04
+EARLY STOPPING wird eingeleitet.
+Epoche 205/300 | Loss - TRAIN: 0.0879 | Accuracy - TRAIN: 97.76% | Loss - EVAL 0.0609 | Accuracy - EVAL: 98.86
+Epoche 206/300 | Loss - TRAIN: 0.0872 | Accuracy - TRAIN: 97.82% | Loss - EVAL 0.0615 | Accuracy - EVAL: 99.12
+EARLY STOPPING wird eingeleitet.
+Epoche 207/300 | Loss - TRAIN: 0.0875 | Accuracy - TRAIN: 97.80% | Loss - EVAL 0.0574 | Accuracy - EVAL: 99.08
+Epoche 208/300 | Loss - TRAIN: 0.0872 | Accuracy - TRAIN: 97.78% | Loss - EVAL 0.0598 | Accuracy - EVAL: 99.08
+LR gesenkt auf 5.820766091346741e-15
+EARLY STOPPING wird eingeleitet.
+Epoche 209/300 | Loss - TRAIN: 0.0915 | Accuracy - TRAIN: 97.66% | Loss - EVAL 0.0634 | Accuracy - EVAL: 99.00
+Epoche 210/300 | Loss - TRAIN: 0.0892 | Accuracy - TRAIN: 97.73% | Loss - EVAL 0.0654 | Accuracy - EVAL: 99.08
+EARLY STOPPING wird eingeleitet.
+Epoche 211/300 | Loss - TRAIN: 0.0876 | Accuracy - TRAIN: 97.81% | Loss - EVAL 0.0587 | Accuracy - EVAL: 99.19
+Epoche 212/300 | Loss - TRAIN: 0.0864 | Accuracy - TRAIN: 97.94% | Loss - EVAL 0.0620 | Accuracy - EVAL: 99.04
+EARLY STOPPING wird eingeleitet.
+Epoche 213/300 | Loss - TRAIN: 0.0868 | Accuracy - TRAIN: 97.87% | Loss - EVAL 0.0622 | Accuracy - EVAL: 99.19
+LR gesenkt auf 2.9103830456733705e-15
+Epoche 214/300 | Loss - TRAIN: 0.0846 | Accuracy - TRAIN: 97.89% | Loss - EVAL 0.0625 | Accuracy - EVAL: 99.00
+EARLY STOPPING wird eingeleitet.
+Epoche 215/300 | Loss - TRAIN: 0.0885 | Accuracy - TRAIN: 97.67% | Loss - EVAL 0.0595 | Accuracy - EVAL: 99.12
+Epoche 216/300 | Loss - TRAIN: 0.0863 | Accuracy - TRAIN: 97.90% | Loss - EVAL 0.0597 | Accuracy - EVAL: 98.97
+EARLY STOPPING wird eingeleitet.
+Epoche 217/300 | Loss - TRAIN: 0.0864 | Accuracy - TRAIN: 97.87% | Loss - EVAL 0.0593 | Accuracy - EVAL: 99.12
+Epoche 218/300 | Loss - TRAIN: 0.0850 | Accuracy - TRAIN: 97.85% | Loss - EVAL 0.0598 | Accuracy - EVAL: 99.08
+LR gesenkt auf 1.4551915228366853e-15
+EARLY STOPPING wird eingeleitet.
+Epoche 219/300 | Loss - TRAIN: 0.0902 | Accuracy - TRAIN: 97.74% | Loss - EVAL 0.0607 | Accuracy - EVAL: 99.00
+Epoche 220/300 | Loss - TRAIN: 0.0889 | Accuracy - TRAIN: 97.79% | Loss - EVAL 0.0602 | Accuracy - EVAL: 99.08
+Epoche 221/300 | Loss - TRAIN: 0.0866 | Accuracy - TRAIN: 97.92% | Loss - EVAL 0.0596 | Accuracy - EVAL: 99.19
+Epoche 222/300 | Loss - TRAIN: 0.0887 | Accuracy - TRAIN: 97.75% | Loss - EVAL 0.0605 | Accuracy - EVAL: 99.23
+Epoche 223/300 | Loss - TRAIN: 0.0872 | Accuracy - TRAIN: 97.85% | Loss - EVAL 0.0616 | Accuracy - EVAL: 98.97
+LR gesenkt auf 7.275957614183426e-16
+EARLY STOPPING wird eingeleitet.
+Epoche 224/300 | Loss - TRAIN: 0.0888 | Accuracy - TRAIN: 97.78% | Loss - EVAL 0.0600 | Accuracy - EVAL: 99.08
+Epoche 225/300 | Loss - TRAIN: 0.0863 | Accuracy - TRAIN: 97.86% | Loss - EVAL 0.0600 | Accuracy - EVAL: 99.04
+Epoche 226/300 | Loss - TRAIN: 0.0867 | Accuracy - TRAIN: 97.76% | Loss - EVAL 0.0594 | Accuracy - EVAL: 98.97
+Epoche 227/300 | Loss - TRAIN: 0.0848 | Accuracy - TRAIN: 97.86% | Loss - EVAL 0.0618 | Accuracy - EVAL: 99.08
+EARLY STOPPING wird eingeleitet.
+Epoche 228/300 | Loss - TRAIN: 0.0857 | Accuracy - TRAIN: 97.81% | Loss - EVAL 0.0630 | Accuracy - EVAL: 98.97
+LR gesenkt auf 3.637978807091713e-16
+Epoche 229/300 | Loss - TRAIN: 0.0876 | Accuracy - TRAIN: 97.74% | Loss - EVAL 0.0599 | Accuracy - EVAL: 99.12
+Epoche 230/300 | Loss - TRAIN: 0.0869 | Accuracy - TRAIN: 97.78% | Loss - EVAL 0.0608 | Accuracy - EVAL: 99.04
+EARLY STOPPING wird eingeleitet.
+Epoche 231/300 | Loss - TRAIN: 0.0837 | Accuracy - TRAIN: 97.94% | Loss - EVAL 0.0613 | Accuracy - EVAL: 99.00
+EARLY STOPPING wird eingeleitet.
+Epoche 232/300 | Loss - TRAIN: 0.0878 | Accuracy - TRAIN: 97.76% | Loss - EVAL 0.0603 | Accuracy - EVAL: 99.12
+Epoche 233/300 | Loss - TRAIN: 0.0875 | Accuracy - TRAIN: 97.83% | Loss - EVAL 0.0620 | Accuracy - EVAL: 99.04
+LR gesenkt auf 1.8189894035458566e-16
+EARLY STOPPING wird eingeleitet.
+Epoche 234/300 | Loss - TRAIN: 0.0880 | Accuracy - TRAIN: 97.76% | Loss - EVAL 0.0611 | Accuracy - EVAL: 98.93
+Epoche 235/300 | Loss - TRAIN: 0.0890 | Accuracy - TRAIN: 97.71% | Loss - EVAL 0.0596 | Accuracy - EVAL: 99.19
+Epoche 236/300 | Loss - TRAIN: 0.0875 | Accuracy - TRAIN: 97.70% | Loss - EVAL 0.0602 | Accuracy - EVAL: 99.04
+EARLY STOPPING wird eingeleitet.
+Epoche 237/300 | Loss - TRAIN: 0.0876 | Accuracy - TRAIN: 97.92% | Loss - EVAL 0.0580 | Accuracy - EVAL: 99.12
+Epoche 238/300 | Loss - TRAIN: 0.0879 | Accuracy - TRAIN: 97.70% | Loss - EVAL 0.0593 | Accuracy - EVAL: 99.30
+LR gesenkt auf 9.094947017729283e-17
+Epoche 239/300 | Loss - TRAIN: 0.0895 | Accuracy - TRAIN: 97.67% | Loss - EVAL 0.0636 | Accuracy - EVAL: 99.12
+Epoche 240/300 | Loss - TRAIN: 0.0863 | Accuracy - TRAIN: 97.78% | Loss - EVAL 0.0605 | Accuracy - EVAL: 99.15
+Epoche 241/300 | Loss - TRAIN: 0.0856 | Accuracy - TRAIN: 97.74% | Loss - EVAL 0.0610 | Accuracy - EVAL: 98.89
+EARLY STOPPING wird eingeleitet.
+Epoche 242/300 | Loss - TRAIN: 0.0880 | Accuracy - TRAIN: 97.67% | Loss - EVAL 0.0598 | Accuracy - EVAL: 99.08
+Epoche 243/300 | Loss - TRAIN: 0.0875 | Accuracy - TRAIN: 97.84% | Loss - EVAL 0.0598 | Accuracy - EVAL: 99.00
+LR gesenkt auf 4.5474735088646414e-17
+EARLY STOPPING wird eingeleitet.
+Epoche 244/300 | Loss - TRAIN: 0.0860 | Accuracy - TRAIN: 97.87% | Loss - EVAL 0.0617 | Accuracy - EVAL: 99.00
+EARLY STOPPING wird eingeleitet.
+Epoche 245/300 | Loss - TRAIN: 0.0876 | Accuracy - TRAIN: 97.84% | Loss - EVAL 0.0606 | Accuracy - EVAL: 99.00
+Epoche 246/300 | Loss - TRAIN: 0.0865 | Accuracy - TRAIN: 97.73% | Loss - EVAL 0.0622 | Accuracy - EVAL: 99.23
+EARLY STOPPING wird eingeleitet.
+Epoche 247/300 | Loss - TRAIN: 0.0847 | Accuracy - TRAIN: 97.93% | Loss - EVAL 0.0623 | Accuracy - EVAL: 99.15
+EARLY STOPPING wird eingeleitet.
+Epoche 248/300 | Loss - TRAIN: 0.0885 | Accuracy - TRAIN: 97.75% | Loss - EVAL 0.0599 | Accuracy - EVAL: 99.04
+LR gesenkt auf 2.2737367544323207e-17
+Epoche 249/300 | Loss - TRAIN: 0.0862 | Accuracy - TRAIN: 97.89% | Loss - EVAL 0.0654 | Accuracy - EVAL: 99.12
+EARLY STOPPING wird eingeleitet.
+Epoche 250/300 | Loss - TRAIN: 0.0853 | Accuracy - TRAIN: 97.83% | Loss - EVAL 0.0592 | Accuracy - EVAL: 99.12
+Epoche 251/300 | Loss - TRAIN: 0.0872 | Accuracy - TRAIN: 97.80% | Loss - EVAL 0.0597 | Accuracy - EVAL: 99.08
+Epoche 252/300 | Loss - TRAIN: 0.0886 | Accuracy - TRAIN: 97.76% | Loss - EVAL 0.0680 | Accuracy - EVAL: 98.93
+Epoche 253/300 | Loss - TRAIN: 0.0889 | Accuracy - TRAIN: 97.91% | Loss - EVAL 0.0592 | Accuracy - EVAL: 99.23
+LR gesenkt auf 1.1368683772161604e-17
+Epoche 254/300 | Loss - TRAIN: 0.0874 | Accuracy - TRAIN: 97.81% | Loss - EVAL 0.0602 | Accuracy - EVAL: 99.04
+EARLY STOPPING wird eingeleitet.
+Epoche 255/300 | Loss - TRAIN: 0.0878 | Accuracy - TRAIN: 97.73% | Loss - EVAL 0.0606 | Accuracy - EVAL: 99.12
+Epoche 256/300 | Loss - TRAIN: 0.0867 | Accuracy - TRAIN: 97.80% | Loss - EVAL 0.0608 | Accuracy - EVAL: 99.04
+EARLY STOPPING wird eingeleitet.
+Epoche 257/300 | Loss - TRAIN: 0.0876 | Accuracy - TRAIN: 97.81% | Loss - EVAL 0.0604 | Accuracy - EVAL: 99.04
+Epoche 258/300 | Loss - TRAIN: 0.0857 | Accuracy - TRAIN: 97.86% | Loss - EVAL 0.0604 | Accuracy - EVAL: 99.19
+LR gesenkt auf 5.684341886080802e-18
+EARLY STOPPING wird eingeleitet.
+Epoche 259/300 | Loss - TRAIN: 0.0862 | Accuracy - TRAIN: 97.83% | Loss - EVAL 0.0645 | Accuracy - EVAL: 99.08
+Epoche 260/300 | Loss - TRAIN: 0.0877 | Accuracy - TRAIN: 97.67% | Loss - EVAL 0.0602 | Accuracy - EVAL: 99.15
+Epoche 261/300 | Loss - TRAIN: 0.0863 | Accuracy - TRAIN: 97.83% | Loss - EVAL 0.0626 | Accuracy - EVAL: 99.00
+EARLY STOPPING wird eingeleitet.
+Epoche 262/300 | Loss - TRAIN: 0.0879 | Accuracy - TRAIN: 97.74% | Loss - EVAL 0.0611 | Accuracy - EVAL: 99.04
+Epoche 263/300 | Loss - TRAIN: 0.0870 | Accuracy - TRAIN: 97.78% | Loss - EVAL 0.0612 | Accuracy - EVAL: 99.15
+LR gesenkt auf 2.842170943040401e-18
+EARLY STOPPING wird eingeleitet.
+Epoche 264/300 | Loss - TRAIN: 0.0874 | Accuracy - TRAIN: 97.80% | Loss - EVAL 0.0613 | Accuracy - EVAL: 99.00
+Epoche 265/300 | Loss - TRAIN: 0.0892 | Accuracy - TRAIN: 97.80% | Loss - EVAL 0.0613 | Accuracy - EVAL: 99.00
+Epoche 266/300 | Loss - TRAIN: 0.0847 | Accuracy - TRAIN: 97.94% | Loss - EVAL 0.0614 | Accuracy - EVAL: 99.12
+EARLY STOPPING wird eingeleitet.
+Epoche 267/300 | Loss - TRAIN: 0.0860 | Accuracy - TRAIN: 97.75% | Loss - EVAL 0.0620 | Accuracy - EVAL: 99.08
+Epoche 268/300 | Loss - TRAIN: 0.0870 | Accuracy - TRAIN: 97.95% | Loss - EVAL 0.0600 | Accuracy - EVAL: 99.12
+LR gesenkt auf 1.4210854715202004e-18
+Epoche 269/300 | Loss - TRAIN: 0.0837 | Accuracy - TRAIN: 97.89% | Loss - EVAL 0.0614 | Accuracy - EVAL: 99.04
+EARLY STOPPING wird eingeleitet.
+Epoche 270/300 | Loss - TRAIN: 0.0851 | Accuracy - TRAIN: 97.93% | Loss - EVAL 0.0609 | Accuracy - EVAL: 99.08
+Epoche 271/300 | Loss - TRAIN: 0.0854 | Accuracy - TRAIN: 97.83% | Loss - EVAL 0.0561 | Accuracy - EVAL: 99.23
+Epoche 272/300 | Loss - TRAIN: 0.0901 | Accuracy - TRAIN: 97.75% | Loss - EVAL 0.0674 | Accuracy - EVAL: 99.00
+Epoche 273/300 | Loss - TRAIN: 0.0863 | Accuracy - TRAIN: 97.87% | Loss - EVAL 0.0616 | Accuracy - EVAL: 99.08
+LR gesenkt auf 7.105427357601002e-19
+Epoche 274/300 | Loss - TRAIN: 0.0872 | Accuracy - TRAIN: 97.85% | Loss - EVAL 0.0643 | Accuracy - EVAL: 99.00
+Epoche 275/300 | Loss - TRAIN: 0.0908 | Accuracy - TRAIN: 97.72% | Loss - EVAL 0.0613 | Accuracy - EVAL: 99.12
+Epoche 276/300 | Loss - TRAIN: 0.0873 | Accuracy - TRAIN: 97.85% | Loss - EVAL 0.0610 | Accuracy - EVAL: 99.08
+Epoche 277/300 | Loss - TRAIN: 0.0860 | Accuracy - TRAIN: 97.80% | Loss - EVAL 0.0604 | Accuracy - EVAL: 98.93
+Epoche 278/300 | Loss - TRAIN: 0.0864 | Accuracy - TRAIN: 97.78% | Loss - EVAL 0.0597 | Accuracy - EVAL: 99.08
+LR gesenkt auf 3.552713678800501e-19
+Epoche 279/300 | Loss - TRAIN: 0.0891 | Accuracy - TRAIN: 97.73% | Loss - EVAL 0.0618 | Accuracy - EVAL: 99.08
+Epoche 280/300 | Loss - TRAIN: 0.0847 | Accuracy - TRAIN: 97.83% | Loss - EVAL 0.0610 | Accuracy - EVAL: 99.12
+Epoche 281/300 | Loss - TRAIN: 0.0888 | Accuracy - TRAIN: 97.80% | Loss - EVAL 0.0612 | Accuracy - EVAL: 99.00
+Epoche 282/300 | Loss - TRAIN: 0.0873 | Accuracy - TRAIN: 97.83% | Loss - EVAL 0.0640 | Accuracy - EVAL: 99.00
+EARLY STOPPING wird eingeleitet.
+Epoche 283/300 | Loss - TRAIN: 0.0858 | Accuracy - TRAIN: 97.89% | Loss - EVAL 0.0607 | Accuracy - EVAL: 99.08
+LR gesenkt auf 1.7763568394002505e-19
+Epoche 284/300 | Loss - TRAIN: 0.0883 | Accuracy - TRAIN: 97.87% | Loss - EVAL 0.0616 | Accuracy - EVAL: 99.00
+Epoche 285/300 | Loss - TRAIN: 0.0864 | Accuracy - TRAIN: 97.89% | Loss - EVAL 0.0598 | Accuracy - EVAL: 98.93
+Epoche 286/300 | Loss - TRAIN: 0.0862 | Accuracy - TRAIN: 97.78% | Loss - EVAL 0.0601 | Accuracy - EVAL: 99.08
+EARLY STOPPING wird eingeleitet.
+Epoche 287/300 | Loss - TRAIN: 0.0876 | Accuracy - TRAIN: 97.77% | Loss - EVAL 0.0600 | Accuracy - EVAL: 99.15
+Epoche 288/300 | Loss - TRAIN: 0.0890 | Accuracy - TRAIN: 97.76% | Loss - EVAL 0.0603 | Accuracy - EVAL: 99.00
+LR gesenkt auf 8.881784197001253e-20
+Epoche 289/300 | Loss - TRAIN: 0.0874 | Accuracy - TRAIN: 97.88% | Loss - EVAL 0.0627 | Accuracy - EVAL: 99.15
+EARLY STOPPING wird eingeleitet.
+Epoche 290/300 | Loss - TRAIN: 0.0852 | Accuracy - TRAIN: 97.79% | Loss - EVAL 0.0598 | Accuracy - EVAL: 99.00
+Epoche 291/300 | Loss - TRAIN: 0.0873 | Accuracy - TRAIN: 97.66% | Loss - EVAL 0.0602 | Accuracy - EVAL: 99.00
+Epoche 292/300 | Loss - TRAIN: 0.0886 | Accuracy - TRAIN: 97.72% | Loss - EVAL 0.0616 | Accuracy - EVAL: 99.04
+Epoche 293/300 | Loss - TRAIN: 0.0877 | Accuracy - TRAIN: 97.80% | Loss - EVAL 0.0641 | Accuracy - EVAL: 99.00
+LR gesenkt auf 4.4408920985006264e-20
+EARLY STOPPING wird eingeleitet.
+Epoche 294/300 | Loss - TRAIN: 0.0883 | Accuracy - TRAIN: 97.79% | Loss - EVAL 0.0613 | Accuracy - EVAL: 98.89
+Epoche 295/300 | Loss - TRAIN: 0.0878 | Accuracy - TRAIN: 97.82% | Loss - EVAL 0.0603 | Accuracy - EVAL: 99.08
+Epoche 296/300 | Loss - TRAIN: 0.0874 | Accuracy - TRAIN: 97.83% | Loss - EVAL 0.0583 | Accuracy - EVAL: 99.04
+Epoche 297/300 | Loss - TRAIN: 0.0883 | Accuracy - TRAIN: 97.73% | Loss - EVAL 0.0626 | Accuracy - EVAL: 99.00
+Epoche 298/300 | Loss - TRAIN: 0.0894 | Accuracy - TRAIN: 97.81% | Loss - EVAL 0.0606 | Accuracy - EVAL: 99.08
+LR gesenkt auf 2.2204460492503132e-20
+Epoche 299/300 | Loss - TRAIN: 0.0876 | Accuracy - TRAIN: 97.76% | Loss - EVAL 0.0604 | Accuracy - EVAL: 99.15
+Epoche 300/300 | Loss - TRAIN: 0.0866 | Accuracy - TRAIN: 97.83% | Loss - EVAL 0.0612 | Accuracy - EVAL: 99.00
+EARLY STOPPING wird eingeleitet.
