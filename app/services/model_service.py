@@ -11,7 +11,7 @@ if not MODEL_PATH:
     raise FileNotFoundError("Der angegebene Pfad existiert nicht, oder bereitet unbekannte schwierigkeiten:")
 
 
-DOC_PATH = r"C:\Users\abaum\Desktop\Projects\Lieferscheine_auslesen\data\scans\IT_20180408_006098.pdf"
+DOC_PATH = r"C:\Users\abaum\Desktop\Projects\Lieferscheine_auslesen\data\scans\IT_20180405_006089.pdf"
 
 if not MODEL_PATH:
     raise FileNotFoundError("Der angegebene Pfad existiert nicht, oder bereitet unbekannte schwierigkeiten:")
