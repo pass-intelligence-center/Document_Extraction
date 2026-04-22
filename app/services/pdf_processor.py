@@ -26,23 +26,24 @@ class PDF_Handler():
            
         self.temperature = 0.0
         self.llm_calls = llm_calls
+        # Diese Variable darf nicht länger als Instanzvariable gelten. 
         self.chosen_pdf_name = str
         
 
 
         
-    def pdf_to_ram_bytes(self, missing_names: set):
+    def acquire_pdf_stream(self, missing_names: set):
         
         # Abgleich der Pfad-Dateien mit verarbeiteten Dateien 
-        chosen_pdf_name = missing_names.pop() 
+        chosen_doc_name = missing_names.pop() 
         # Instanzvariable nehmen, damit _validate_confidence() sich einfach per self die Variable ziehen kann. 
-        self.chosen_pdf_name = chosen_pdf_name 
+        
         
         # Hier gibt es explizit KEINEN KeyError (leeres Set), da pdf_to_ram_bytes
         
 
         # Hier wird der absolute Pfad der missing_names - files geholt und schließlich ein Element ausgewählt.
-        file_path = self.PATH_MAP[chosen_pdf_name]
+        file_path = self.PATH_MAP[chosen_doc_name]
         
 
         # =========================================================================================================================
@@ -50,7 +51,7 @@ class PDF_Handler():
         # =========================================================================================================================
 
         permission_granted = False
-        max_counter = 0
+        counter = 0
         max_retries = 50
         while not permission_granted:
             
@@ -65,29 +66,25 @@ class PDF_Handler():
                 # Timeout setzen 100 ms warten
                 WaitService.time_out(timeout_seconds=0.1)
 
-                max_counter += 1
+                counter += 1
 
-                if max_counter == max_retries:
+                if counter == max_retries:
 
                     # Hier möglicherweise einen neuen CustomError schreiben, der ausschließlich für ein mit Errno13 (PermissionError) zusammenhängt und IM processing_service abgefangen wird.
                     raise C_Exceptions.PDFProcessingError(
                         message="Datei dauerhaft blockiert und kann nicht verarbeitet werden.",
-                        file_name=chosen_pdf_name
+                        file_name=chosen_doc_name
                     )
                     # TODO
                         # Hier muss ein Logging noch stattfinden. 
-
-                
-
-
-            
-
 
         
         # Fitz öffnet einen Stream auf die Bytes im RAM
         doc = fitz.open(stream = file_bytes, filetype="pdf")
         
-        
+
+        # Hier ist doc ein über fitz geöffneter byte-stream im RAM und wird als solcher zurückgegeben.
+        return doc, chosen_doc_name, missing_names
 
         # ===========================================================================================================
         # Funktionsaufrufe zum Checken und Validieren der Winkel des Dokuments
@@ -149,136 +146,6 @@ class PDF_Handler():
         return missing_names
     
 
-
-    # Funktion wird von der pdf_to_ram_bytes() aufgerufen und checkt über Tesseract und LLM-Call, ob in der korrekten shape. 
-    def _angle_and_confidence(self, doc):
-
-               
-        # Nur die erste Seite wird für OSD gecheckt. 
-        seite = doc[0]
-        pix = seite.get_pixmap(dpi=200)
-        img_data = pix.tobytes("jpg")
-        
-        
-
-
-        # in ein PIL-Image umwandeln (Tesseract benötigt das)
-        img = Image.open(io.BytesIO(img_data))
-        
-        if platform.system() == "Windows":
-            pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
-        
-        try:
-            # Tesseract OSD aufrufen
-            osd = pytesseract.image_to_osd(img)
-
-            # Werte aus dem String extrahieren. 
-            osd_data = {}
-
-            for line in osd.split('\n'):                                # jede Zeile wird gleich behandelt.
-                if ':' in line:                                         # Sicherstellen, dass nur Zeile genommen werden, die ein ':' beinhalten (also eine MAP)
-                    key, value = line.split(':')                        # Zeile wird am Doppelpunkt gesplitted. 
-                    osd_data[key.strip().lower()] = value.strip()       # Hier werden etwaige Leerzeichen ! AM ANFANG / AM ENDE ! / Zeileneinrücke entfernt. - lower() sorgt dafür, dass case not matters.
-
-
-            # wir ziehen uns die Values zum jeweiligen key aus dem Dict 'osd_data'
-            raw_angle = osd_data.get('orientation degrees')
-            raw_confidence = osd_data.get('orientation confidence')
-            
-
-            # Falls einer der Werte None ist, wird ein ValueError geworfen
-            if raw_angle is None or raw_confidence is None:
-                raise ValueError("Tesseract konnte keine Orientierung finden.")
-            
-
-            # Werte werden Hier typisiert und später zurückgegeben.
-            angle_tesseract = int(raw_angle)
-            confidence_tesseract = float(raw_confidence)
-
-
-            return angle_tesseract, confidence_tesseract
-        
-        except Exception as e:
-            # TODO Hier Logging einfügen, dass Tesseract keine Orientierung finden konnte. 
-            return 0, 0.0
-    
-    
-
-
-    def _validate_confidence(self, doc, confidence_tesseract, angle_tesseract):
-
-        if confidence_tesseract > self.ALLOWED_CONFIDENCE:
-            # TODO
-                # Hier muss ein Logging stattfinden mit dem tatsächlichen Confidence Score, Dateinamen
-            return angle_tesseract
-        
-
-        if confidence_tesseract <= self.ALLOWED_CONFIDENCE:
-            # Aus Praktikabilitätsgründen wird die Logik mit Listen beibehalten. 
-            
-            image_list = []
-            seite = doc[0]
-            pix = seite.get_pixmap(dpi=100)
-            img_data = pix.tobytes("jpg")
-            image_list.append(img_data)
-
-            # Call des LLMs bei Temp = 0
-            b64_string_list = encoder.encode_image(image_list, self.chosen_pdf_name)
-
-            if confidence_tesseract > 5.0:
-
-                angle_llm = self.llm_calls.send_image_to_llm_for_angle_verification(b64_string_list=b64_string_list, temperature = self.temperature)
-                
-                # Wenn beide übereinstimmen, dann wird der Winkel zurückgegeben
-                if angle_tesseract == angle_llm:
-                    return angle_tesseract
-                
-                
-
-                # Falls beide nicht übereinstimmen, erfolgen zwei separate LLM-Calls mit erhöhter Temperature. 
-                if angle_tesseract != angle_llm:
-                    
-                    # Hier wird die Temmperatur auf 0.5 angehoben, um mehr Varianz zu ermöglichen und so zu erzwingen, dass das Modell sich "sicher" sein muss.  
-                    self.temperature = 0
-
-                    angle_llm1 = self.llm_calls.send_image_to_llm_for_angle_verification(b64_string_list=b64_string_list, temperature = self.temperature)
-                    angle_llm2 = self.llm_calls.send_image_to_llm_for_angle_verification(b64_string_list=b64_string_list, temperature = self.temperature)
-
-
-                    # Hier ist alles gut und es kann mit diesem Winkel weiter gearbeitet werden. 
-                    if angle_llm1 == angle_llm2:
-                        # TODO Logging einfügen
-                        return angle_llm1
-                    
-                    
-                    # Hier wird None zurückgegeben, da es keine Übereinstimmung zwischen zwei unabhängigen LLM_Calls gibt. 
-                    if angle_llm1 != angle_llm2:
-                        # TODO Logging einfügen
-                        return None         
-
-
-            
-            # ===========================================================================================================
-            # Wird ausgeführt, falls Tesserect eine Exception wirft, oder grundsätzlich die Confidence < 5 ist. 
-            # ===========================================================================================================
-
-            else: 
-                self.temperature = 0.0
-
-                angle_llm1 = self.llm_calls.send_image_to_llm_for_angle_verification(b64_string_list=b64_string_list, temperature = self.temperature)
-                angle_llm2 = self.llm_calls.send_image_to_llm_for_angle_verification(b64_string_list=b64_string_list, temperature = self.temperature)
-
-
-                # Hier ist alles gut und es kann mit diesem Winkel weiter gearbeitet werden. 
-                if angle_llm1 == angle_llm2:
-                    # TODO Logging einfügen
-                    return angle_llm1
-                    
-                    
-                # Hier wird None zurückgegeben, da es keine Übereinstimmung zwischen zwei unabhängigen LLM_Calls gibt. 
-                if angle_llm1 != angle_llm2:
-                    # TODO Logging einfügen
-                    return None         
 
 
 
