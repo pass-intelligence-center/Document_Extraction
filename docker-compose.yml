@@ -5,8 +5,10 @@ services:
       - .env    # Docker lädt die .env automatisch und reicht sie an Python weiter
     volumes:
       # Verknüpft den lokalen Ordner mit dem Ordner im Container  (Mountet echten Ordner im Container)
+      - ./model_directory:/app/core/models
       - ./scans:/data/scans
       - ./data:/data
     environment:
       - SCAN_PATH=/data/scans
       - DB_PATH=/data
+      - model_directory=/app/core/models
