@@ -1,20 +1,14 @@
 import onnxruntime as ort
 import numpy as np
-from pathlib import Path
 import fitz
 from PIL import Image
 
-# Konstante für den Modellpfad mit nachfolgender Prüfung
-MODEL_PATH  = Path(__file__).resolve().parent.parent / "core" / "models" / "model.onnx"
 
-if not MODEL_PATH:
-    raise FileNotFoundError("Der angegebene Pfad existiert nicht, oder bereitet unbekannte schwierigkeiten:")
 
 
 DOC_PATH = r"C:\Users\abaum\Desktop\Projects\Lieferscheine_auslesen\data\scans\IT_20180405_006089.pdf"
 
-if not MODEL_PATH:
-    raise FileNotFoundError("Der angegebene Pfad existiert nicht, oder bereitet unbekannte schwierigkeiten:")
+
 
 
 
@@ -26,6 +20,7 @@ class ONNXWrapper:
         # Namen der Ein- und Ausgänge automatisch ziehen
         self.input_name = self.session.get_inputs()[0].name
         self.output_name = self.session.get_outputs()[0].name
+
 
     def __call__(self, x):
         """
@@ -42,18 +37,52 @@ class ONNXWrapper:
         logits = self.session.run([self.output_name], onnx_inputs)
         
         # ONNX gibt immer eine Liste zurück, wir wollen nur den ersten Output
-        return logits[0]
+        logits = logits[0]
+        prediction = self._softmax(logits)
+        
+        return prediction
+
+    # statische Funktion, da hier keine Abhängigkeit besteht zum Klassenzustand. 
+    @staticmethod
+    def _softmax(x):
+        # x.max sorgt dafür, dass die Exponenten nicht zu groß werden (Stabilität)
+        e_x = np.exp(x - np.max(x, axis=-1, keepdims=True))
+
+        return e_x / e_x.sum(axis=-1, keepdims=True)
+    
 
 
-def softmax(x):
-    # x.max sorgt dafür, dass die Exponenten nicht zu groß werden (Stabilität)
-    e_x = np.exp(x - np.max(x, axis=-1, keepdims=True))
-    return e_x / e_x.sum(axis=-1, keepdims=True)
+
+
+class InterpretPrediction():
+
+    @staticmethod
+    def process_prediction(probs):
+
+        # WICHTIG: Das hier erwartete Array ist um seine Batchdim erleichtert worden (prediction = prediction[0])
+        predicted_box = np.argmax(probs)
+        
+
+        prediction_mapping = {
+            0: 1, 
+            1: 2,
+            2: 3,
+            3: 4,   
+        }
+
+        predicted_class = prediction_mapping[predicted_box]
+
+        confidence_model = probs[predicted_box]
+
+        return predicted_class, confidence_model
 
 
 
+        
 
 
+
+        
 
 def main():
     # --- Anwendung ---
@@ -77,30 +106,6 @@ def main():
     img_data = np.expand_dims(img_data, axis=0)
     
     print(f"shape vom img: {img_data.shape}")
-
-    # Jetzt geht dein gewünschter Syntax:
-    logits = model(img_data)
-    prediction = softmax(logits)
-
-    print(f"Ergebnis-Typ: {type(prediction)}") # <class 'numpy.ndarray'>
-    print(f"Shape: {prediction.shape}")
-    print(f"Inhalt des Prediction: {prediction}")
-
-    print("----------------------------------------------------------")
-
-
-    # Deine aktuelle Logik mit Strings:
-    folders = ["0", "90", "180", "270"]
-    sorted_classes = sorted(folders, key = int)
-
-    # Das Mapping, das dein Training generiert hat:
-    class_to_idx = {cls: i for i, cls in enumerate(sorted_classes)}
-
-    print(f"Sortierte Liste: {sorted_classes}")
-    # -> ['0', '180', '270', '90']  <-- Die '1' kommt vor der '2', die vor der '9'!
-
-    print(f"Dein Mapping:    {class_to_idx}")
-    # -> {'0': 0, '180': 1, '270': 2, '90': 3}
 
 
 if __name__ == "__main__":
