@@ -6,6 +6,9 @@ import app.core.custom_exceptions as C_Exceptions
 import app.core.config as config
 from app.services import pdf_processor, processing_service
 from app.clients import llm_client
+from shared.preprocessing import ImagePreprocessor
+from app.services.model_service import ONNXWrapper
+
 
 # ========================================================================================
 # Projektexterne (Libs / Frameworks) importieren
@@ -66,6 +69,8 @@ if __name__ == "__main__":
         load_dotenv()           # Nach .env suchen (hier API-Key) und schreibt in os.environ-Speicher.
         SCAN_PATH = Path(os.getenv("SCAN_PATH", "./Lieferscheine_auslesen/data/scans")).absolute()          # "." - Wird gesetzt, damit bei fehlendem Path der Default = None nicht greift. (./scans ist zum Probelauf in der IDE.)
         DB_PATH = Path(os.getenv("DB_PATH", "./Lieferscheine_auslesen/data")).absolute()
+        MODEL_DIRECTORY = Path(os.getenv("MODEL_DIRECTORY", "./Lieferscheine_auslesen/app/core/models")).absolute()
+
 
         # Bestimmt die Schwelle ab der ein LLM-Call zur OSD-Validierung gecallt wird. (if ALLOWED_CONFIDENCE < confidence: ...)
         ALLOWED_CONFIDENCE = os.getenv("ALLOWED_CONFIDENCE")
@@ -74,11 +79,17 @@ if __name__ == "__main__":
         OPEN_AI_MODEL = os.getenv("OPEN_AI_MODEL")
         API_KEY = os.getenv("API_KEY")
 
+        # ===============================================================================
+        # Modell an das Directory anhängen und anschließende Prüfung des Pfades
+        # ===============================================================================
+
+        model_path = MODEL_DIRECTORY / "model.onnx"
+
 
         # ===============================================================================
         # Checken, ob alle Umgebungsvariablen existieren
         # ===============================================================================
-        config.validate_config(SCAN_PATH=SCAN_PATH, DB_PATH=DB_PATH, ALLOWED_CONFIDENCE=ALLOWED_CONFIDENCE, OPEN_AI_MODEL=OPEN_AI_MODEL, API_KEY=API_KEY)     
+        config.validate_config(SCAN_PATH=SCAN_PATH, DB_PATH=DB_PATH, ALLOWED_CONFIDENCE=ALLOWED_CONFIDENCE, OPEN_AI_MODEL=OPEN_AI_MODEL, API_KEY=API_KEY, MODEL_PATH=model_path)     
 
 
         # ===============================================================================
@@ -86,8 +97,9 @@ if __name__ == "__main__":
         # ===============================================================================    
         db = DataBaseHandler(DB_PATH = DB_PATH)
         llm_calls = llm_client.LLM_Calls(API_KEY=API_KEY, MODEL=OPEN_AI_MODEL)
+        cnn_model =ONNXWrapper(model_path=model_path)
         pdf_handler = pdf_processor.PDF_Handler(SCAN_PATH=SCAN_PATH, ALLOWED_CONFIDENCE=ALLOWED_CONFIDENCE, llm_calls=llm_calls)
-        process_service = processing_service.Process_All(SCAN_PATH=SCAN_PATH, ALLOWED_CONFIDENCE=ALLOWED_CONFIDENCE, db=db, llm_calls=llm_calls, pdf_handler=pdf_handler)
+        process_service = processing_service.Process_All(SCAN_PATH=SCAN_PATH, ALLOWED_CONFIDENCE=ALLOWED_CONFIDENCE, db=db, llm_calls=llm_calls, cnn_model = cnn_model, pdf_handler=pdf_handler)
         
         main(process_service)
 
