@@ -99,7 +99,7 @@ if __name__ == "__main__":
         llm_calls = llm_client.LLM_Calls(API_KEY=API_KEY, MODEL=OPEN_AI_MODEL)
         cnn_model =ONNXWrapper(model_path=model_path)
         pdf_handler = pdf_processor.PDF_Handler(SCAN_PATH=SCAN_PATH, ALLOWED_CONFIDENCE=ALLOWED_CONFIDENCE, llm_calls=llm_calls)
-        process_service = processing_service.Process_All(SCAN_PATH=SCAN_PATH, ALLOWED_CONFIDENCE=ALLOWED_CONFIDENCE, db=db, llm_calls=llm_calls, cnn_model = cnn_model, pdf_handler=pdf_handler)
+        process_service = processing_service.Process_All(SCAN_PATH=SCAN_PATH, ALLOWED_CONFIDENCE=ALLOWED_CONFIDENCE, db=db, llm_calls=llm_calls, cnn_model = cnn_model,pdf_handler=pdf_handler)
         
         main(process_service)
 

@@ -4,7 +4,7 @@ from app.core.time_utils import WaitService
 
 
 class Process_All():
-    def __init__(self, SCAN_PATH, ALLOWED_CONFIDENCE, db, llm_calls, pdf_handler):
+    def __init__(self, SCAN_PATH, ALLOWED_CONFIDENCE, db, llm_calls, cnn_model, pdf_handler):
         # Umgebungsvariablen übergeben und in der Klasse als Instanzvariable setzen
         self.SCAN_PATH = SCAN_PATH
         self.ALLOWED_CONFIDENCE = ALLOWED_CONFIDENCE
@@ -12,6 +12,7 @@ class Process_All():
         # Objekte übergeben (Abhängigkeiten) und als Instanzvariable setzen
         self.db = db
         self.llm_calls = llm_calls
+        self.cnn_model = cnn_model
         self.pdf_handler = pdf_handler
         self.missing_names = []
 
@@ -49,7 +50,7 @@ class Process_All():
 
             # TODO Hier die Try-exccept für lesen einer noch speichernden datei
             # Name der ausgewählten PDF sowie eine Liste an JPG-Bildern (aus dem urspr. PDF) werden geholt und das aktualisierte missing_names_set durch .pop() in der aufgerufenen Funktion.
-            images_list, chosen_pdf_name, self.missing_names = self.pdf_handler.pdf_to_ram_bytes(missing_names=self.missing_names)
+            doc, chosen_doc_name, self.missing_names = self.pdf_handler.pdf_to_ram_bytes(missing_names=self.missing_names)
 
 
             if not images_list:

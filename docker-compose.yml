@@ -11,4 +11,4 @@ services:
     environment:
       - SCAN_PATH=/data/scans
       - DB_PATH=/data
-      - model_directory=/app/core/models
+      - MODEL_DIRECTORY=/app/core/models
