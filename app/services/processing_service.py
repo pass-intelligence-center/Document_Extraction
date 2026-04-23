@@ -1,10 +1,11 @@
 from app.services import encoder
 from app.core.time_utils import WaitService
+from app.services.model_service import InterpretPrediction
 
 
 
 class Process_All():
-    def __init__(self, SCAN_PATH, ALLOWED_CONFIDENCE, db, llm_calls, cnn_model, pdf_handler):
+    def __init__(self, SCAN_PATH, ALLOWED_CONFIDENCE, db, llm_calls, cnn_model, img_preprocessor, pdf_handler):
         # Umgebungsvariablen übergeben und in der Klasse als Instanzvariable setzen
         self.SCAN_PATH = SCAN_PATH
         self.ALLOWED_CONFIDENCE = ALLOWED_CONFIDENCE
@@ -13,8 +14,9 @@ class Process_All():
         self.db = db
         self.llm_calls = llm_calls
         self.cnn_model = cnn_model
+        self.img_preprocessor = img_preprocessor
         self.pdf_handler = pdf_handler
-        self.missing_names = []
+        self.missing_names = []             # Instanzvariable, damit zur laufzeit nur EINMAL pro Feststellung dies berechnet werden muss.
 
     
     def _deamon_activity(self):
@@ -46,13 +48,73 @@ class Process_All():
             # TODO 
                 # Hier könnte in der Theorie eine Multiprocessing eingeführt werden. um den selben Prozess MEHRFACH zu starten (falls mehrere Dateien vorhanden sind)
 
+            
+            # Hier wird der Name aus dem Set gepoppt. Zur weiteren Verarbeitung. 
+            chosen_doc_name = self.missing_names.pop() 
+
+            
 
 
-            # TODO Hier die Try-exccept für lesen einer noch speichernden datei
-            # Name der ausgewählten PDF sowie eine Liste an JPG-Bildern (aus dem urspr. PDF) werden geholt und das aktualisierte missing_names_set durch .pop() in der aufgerufenen Funktion.
-            doc, chosen_doc_name, self.missing_names = self.pdf_handler.pdf_to_ram_bytes(missing_names=self.missing_names)
+            # ================================================================================================================================
+            # Innere Schleife, die die Logik und das behandeln PRO PDF-Dokument steuert! 
+            # ================================================================================================================================
+            status = "START"
+            loop_counter = 0
+            predicted_angle_list = []
+            confidence_ok_list = []
+
+            while status in ["START", "CONTINUE"]:
+                
+
+                # Name der ausgewählten PDF sowie das PDF-Dokument werden geholt 
+                doc, chosen_doc_name = self.pdf_handler.acquire_pdf_stream(chosen_doc_name)
+                
+
+                # Die erste Seite des Dokuments wird extrahiert und als Image-Objekt zurückgegeben. 
+                img = self.pdf_handler.first_page_to_png(doc)
 
 
+                # Hier wird das Bild noch für das CNN vorbereitet. - Rückgabe ist ein Numpy-Array.
+                preprocessed_img = self.img_preprocessor.preprocess(img)
+                # Ergebnis: (1, 3, Width, Height) und um den Faktor 3 in den Dimensionen (2, 3) verringert. 
+
+                # CNN-Model wird aufgerufen und das Bild für einen Forwardpass übergeben. - Die Prediction wurde schon in ein Softmax gelegt. 
+                prediction = self.cnn_model(preprocessed_img)
+
+                
+                # Logik, um das weitere Vorgehen zu steuern
+                predicted_angle, confidence_cnn = InterpretPrediction.process_prediction(prediction)
+                predicted_angle_list.append(predicted_angle)
+
+                # Schauen, ob der Wert der Confidence über der Verlangten Schwelle liegt. - Schließlich aufnehmen in die Liste
+                confidence_ok = InterpretPrediction.check_confidence(confidence_cnn=confidence_cnn)
+                confidence_ok_list.append(confidence_ok)
+
+
+                status, loop_counter = InterpretPrediction.evaluate_stategy(predicted_angle_list=predicted_angle_list, loop_counter=loop_counter, confidence_ok_list=confidence_ok_list)
+
+
+                if status == "SUCCESS":
+                    doc = self.pdf_handler.rotate_pdf(doc, predicted_angle)
+                    self.pdf_handler.save_pdf_doc(doc, chosen_doc_name)
+                    break
+                
+
+                if status.startswith("REJECT"):
+                    doc.close()
+                    # TODO
+                        # Logik einfallen lassen, um mit aussortierten Dateien umzugehen. 
+                    pass
+                
+                if status == "ROTATE_DOC_90_DEGREES":
+                    doc = self.pdf_handler.rotate_pdf(doc, 270)         # 270°, da die Funktion die aktuelle Rotation erwartet. 
+                    self.pdf_handler.save_pdf_doc(doc, chosen_doc_name)
+                    doc.close()
+                    loop_counter = 0
+            
+
+            images_list = self.pdf_handler.convert_to_png_list(doc, chosen_doc_name)
+            
             if not images_list:
                 # TODO:
                     # Hier eine Logik für abgebrochene Dateien überlegen und implementieren
@@ -60,7 +122,7 @@ class Process_All():
             
             
             # Eine Liste mit allen kodierten Bildern wird geholt, chosen_pdf_name wird hier als file_name-attribut übergeben, um im Falle eines Fehlers den passenden Dateinamen zu haben!
-            b64_string_list = encoder.encode_image(images_list = images_list, file_name = chosen_pdf_name)
+            b64_string_list = encoder.encode_image(images_list = images_list, file_name = chosen_doc_name)
 
 
 
@@ -69,12 +131,12 @@ class Process_All():
 
             # TODO 
                 # Hier statt des Prints das Logging einfügen. 
-            print(f"ausgewählte PDF: {chosen_pdf_name}")
+            print(f"ausgewählte PDF: {chosen_doc_name}")
             print(response)
             
 
             # verarbeitetes File wird in DB eingetragen. 
-            self.db.insert_file(chosen_pdf_name)
+            self.db.insert_file(chosen_doc_name)
 
 
 
