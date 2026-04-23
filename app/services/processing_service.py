@@ -51,7 +51,9 @@ class Process_All():
             
             # Hier wird der Name aus dem Set gepoppt. Zur weiteren Verarbeitung. 
             chosen_doc_name = self.missing_names.pop() 
-
+            
+            # Name der ausgewählten PDF sowie das PDF-Dokument werden geholt 
+            doc, chosen_doc_name = self.pdf_handler.acquire_pdf_stream(chosen_doc_name)
             
 
 
@@ -64,11 +66,7 @@ class Process_All():
             confidence_ok_list = []
 
             while status in ["START", "CONTINUE"]:
-                
-
-                # Name der ausgewählten PDF sowie das PDF-Dokument werden geholt 
-                doc, chosen_doc_name = self.pdf_handler.acquire_pdf_stream(chosen_doc_name)
-                
+                         
 
                 # Die erste Seite des Dokuments wird extrahiert und als Image-Objekt zurückgegeben. 
                 img = self.pdf_handler.first_page_to_png(doc)
@@ -110,6 +108,9 @@ class Process_All():
                     doc = self.pdf_handler.rotate_pdf(doc, 270)         # 270°, da die Funktion die aktuelle Rotation erwartet. 
                     self.pdf_handler.save_pdf_doc(doc, chosen_doc_name)
                     doc.close()
+
+                    # Neues, gedrehtes Dokument holen. 
+                    doc, chosen_doc_name = self.pdf_handler.acquire_pdf_stream(chosen_doc_name)
                     loop_counter = 0
             
 
