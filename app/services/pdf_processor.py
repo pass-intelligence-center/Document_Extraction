@@ -81,7 +81,7 @@ class PDFHandler():
             images_list.append(img_data)
         
         if not images_list:
-            raise C_Exceptions.PDFProcessingError(message = "Fehler beim Umwandeln der PDF zu JPG!", file_name = chosen_doc_name)
+            raise C_Exceptions.PDFProcessingError(message = "Fehler beim Umwandeln der PDF zu PNG!", file_name = chosen_doc_name)
 
         return images_list
 
@@ -99,52 +99,24 @@ class PDFHandler():
 
 
         return img
-
-
-        # ===========================================================================================================
-        # Funktionsaufrufe zum Checken und Validieren der Winkel des Dokuments
-        # ===========================================================================================================
-
-        angle_tesseract, confidence_tesseract = self._angle_and_confidence(doc=doc)                                                         # Tesseract gibt aus, wie der angle des PDF-Files sich gerade verhält und wie confident Tesseract ist. 
-        final_angle = self._validate_confidence(doc, confidence_tesseract = confidence_tesseract, angle_tesseract = angle_tesseract)        # Hier wird die Confidence validiert.
-        print(final_angle)
-
+    
         
-        # Wenn der Winkel angepasst werden muss, wird hier die Datei gespeichert.
-        if final_angle is None:
-            
-            raise C_Exceptions.PDFProcessingError(message= "Der Winkel konnte nicht ermittelt werden. - Bitte manuell drehen.", file_name = chosen_pdf_name)
-        
-
-
-        elif final_angle > 0:
-            doc = self._rotate_pdf(doc, final_angle)     
 
     def save_pdf_doc(self, doc, chosen_doc_name):  
        
         # Nochmal den Pfad des behandelnden Dokuments bekommen. 
         file_path = self.PATH_MAP[chosen_doc_name]
 
-        # Doc speichern im file_path ohne Konkflikt, da die Datei im RAM geöffnet und bearbeitet wurde. 
-        doc.save(file_path, garbage=3)                                                                                                  # Die Rotation der jeweiligen Datei
+        pdf_bytes = doc.write(garbage=3, clean = True)
 
+
+        with open(file_path, "wb") as f:
+            f.write(pdf_bytes)     
+            f.flush()                                                                                  
+        
         # TODO 
             # Hier Logging einfügen, dass das Dokument gespeichert wurde. 
         return 
-
-
-        images_list = []
-        for seite in doc:
-            pix = seite.get_pixmap(dpi=200)
-            img_data = pix.tobytes("jpg")
-            images_list.append(img_data)
-
-        doc.close()
-
-        
-
-
-        return images_list, chosen_pdf_name, missing_names
 
 
 
@@ -169,14 +141,17 @@ class PDFHandler():
     
 
 
-
-
     # Funktion zum Drehen der PDF basierend auf dem Winkel. 
     def rotate_pdf(self, doc, current_rotation):
+
+        needed_rotation = (360-current_rotation)
         
         for page in doc:
 
-            final_rotation = (360 - current_rotation) % 360
-            page.set_rotation(final_rotation)
+            actual_page_rotation = page.rotation
+            new_rotation = (actual_page_rotation + needed_rotation) % 360
+
+            page.set_rotation(new_rotation)
+            
 
         return doc
