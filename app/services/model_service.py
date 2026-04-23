@@ -58,6 +58,9 @@ class InterpretPrediction():
 
     @staticmethod
     def process_prediction(probs):
+        
+        # Hier wird die Batchdim weggecastet.
+        probs = np.squeeze(probs)
 
         # WICHTIG: Das hier erwartete Array ist um seine Batchdim erleichtert worden (prediction = prediction[0])
         predicted_box = np.argmax(probs)
@@ -77,37 +80,3 @@ class InterpretPrediction():
         return predicted_angle, confidence_model
 
 
-
-        
-
-
-
-        
-
-def main():
-    # --- Anwendung ---
-    model = ONNXWrapper(str(MODEL_PATH))
-    resize_factor = 3
-
-    # Dummy-Bild (Batch, Channels, Height, Width)
-    test_bild = np.random.randn(1, 3, 512, 512).astype(np.float32)
-
-    doc = fitz.open(DOC_PATH)
-    seite = doc[0]
-    pix = seite.get_pixmap(dpi=200)
-    
-
-    img_data = Image.frombytes("RGB", [pix.width, pix.height], pix.samples)
-
-    new_size = (img_data.width // resize_factor, img_data.height // resize_factor)
-    img_data = img_data.resize(new_size, Image.BILINEAR)
-    
-    img_data = np.array(img_data).astype(np.float32)
-    img_data = img_data.transpose(2, 0, 1)
-    img_data = np.expand_dims(img_data, axis=0)
-    
-    print(f"shape vom img: {img_data.shape}")
-
-
-if __name__ == "__main__":
-    main()
