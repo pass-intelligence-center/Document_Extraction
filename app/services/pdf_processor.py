@@ -14,7 +14,7 @@ from app.core.time_utils import WaitService
 
 
 class PDFHandler():
-    def __init__(self, SCAN_PATH, ALLOWED_CONFIDENCE : float, llm_calls):
+    def __init__(self, SCAN_PATH):
         
         self.SCAN_PATH = SCAN_PATH
 
@@ -23,13 +23,9 @@ class PDFHandler():
 
 
 
-    def acquire_pdf_stream(self, missing_names: set):
+    def acquire_pdf_stream(self, chosen_doc_name):
         
-        # Abgleich der Pfad-Dateien mit verarbeiteten Dateien 
-        chosen_doc_name = missing_names.pop() 
-        # Instanzvariable nehmen, damit _validate_confidence() sich einfach per self die Variable ziehen kann. 
-        
-
+       
         # Hier wird der absolute Pfad der missing_names - files geholt und schließlich ein Element ausgewählt.
         file_path = self.PATH_MAP[chosen_doc_name]
         
@@ -72,7 +68,7 @@ class PDFHandler():
         
 
         # Hier ist doc ein über fitz geöffneter byte-stream im RAM und wird als solcher zurückgegeben.
-        return doc, chosen_doc_name, missing_names
+        return doc, chosen_doc_name
 
 
     # Im RAM gedrehtes Dokument kann direkt weiter verarbeitet werden. 
