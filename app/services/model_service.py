@@ -32,13 +32,13 @@ class ONNXWrapper:
             x = x.detach().cpu().numpy()
             
         # Der eigentliche ONNX-Lauf
-        # Das Dictionary verknüpft den Input-Namen mit deinen Daten
+        # Das Dictionary verknüpft den Input-Namen mit den Daten
         onnx_inputs = {self.input_name: x}
         logits = self.session.run([self.output_name], onnx_inputs)
         
         # ONNX gibt immer eine Liste zurück, wir wollen nur den ersten Output
         logits = logits[0]
-        prediction = self._softmax(logits)
+        prediction = self._softmax(logits)                  # Es wird direkt eine Softmax auf die Predictions angewandt
         
         return prediction
 
@@ -64,17 +64,17 @@ class InterpretPrediction():
         
 
         prediction_mapping = {
-            0: 1, 
-            1: 2,
-            2: 3,
-            3: 4,   
+            0: 0, 
+            1: 90,
+            2: 180,
+            3: 270,   
         }
 
-        predicted_class = prediction_mapping[predicted_box]
+        predicted_angle = prediction_mapping[predicted_box]
 
         confidence_model = probs[predicted_box]
 
-        return predicted_class, confidence_model
+        return predicted_angle, confidence_model
 
 
 
@@ -98,6 +98,7 @@ def main():
     
 
     img_data = Image.frombytes("RGB", [pix.width, pix.height], pix.samples)
+
     new_size = (img_data.width // resize_factor, img_data.height // resize_factor)
     img_data = img_data.resize(new_size, Image.BILINEAR)
     
