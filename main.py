@@ -4,10 +4,9 @@
 from app.database.database_handler import DataBaseHandler
 import app.core.custom_exceptions as C_Exceptions
 import app.core.config as config
-from app.services import pdf_processor, processing_service
+from app.services import pdf_processor, processing_service, model_service   
 from app.clients import llm_client
 from shared.preprocessing import ImagePreprocessor
-from app.services.model_service import ONNXWrapper
 
 
 # ========================================================================================
@@ -61,7 +60,14 @@ def main(process_service):
 
 if __name__ == "__main__":
     try:
-
+        # Logger konfigurieren
+        logger = logging.getLogger("Run-Alpha-Test")
+        logger.setLevel(logging.INFO)
+        # Handler: Schreibt in die Datei 'training.log'
+        # Ohne zusätzliche Infos, damit deine Zeile exakt so bleibt wie dein print()
+        file_handler = logging.FileHandler("Alpha_Test.log")
+        file_handler.setFormatter(logging.Formatter('%(message)s'))
+        logger.addHandler(file_handler)
 
         # ===============================================================================
         # Umgebungsvariablen initialisieren.
@@ -97,9 +103,11 @@ if __name__ == "__main__":
         # ===============================================================================    
         db = DataBaseHandler(DB_PATH = DB_PATH)
         llm_calls = llm_client.LLM_Calls(API_KEY=API_KEY, MODEL=OPEN_AI_MODEL)
-        cnn_model =ONNXWrapper(model_path=model_path)
-        pdf_handler = pdf_processor.PDF_Handler(SCAN_PATH=SCAN_PATH, ALLOWED_CONFIDENCE=ALLOWED_CONFIDENCE, llm_calls=llm_calls)
-        process_service = processing_service.Process_All(SCAN_PATH=SCAN_PATH, ALLOWED_CONFIDENCE=ALLOWED_CONFIDENCE, db=db, llm_calls=llm_calls, cnn_model = cnn_model,pdf_handler=pdf_handler)
+        cnn_model = model_service.ONNXWrapper(model_path=model_path)
+        # resize_factor ist 3, da im Traning die Bilder immer um den Faktor 3 verkleinert wurden. - Genauso ist padding_color = 0.9, da es ebenfalls im Training auf diesem Wert lag. 
+        img_preprocessor = ImagePreprocessor(resize_factor=3, padding_color=0.9)     
+        pdf_handler = pdf_processor.PDFHandler(SCAN_PATH=SCAN_PATH)
+        process_service = processing_service.Process_All(SCAN_PATH=SCAN_PATH, ALLOWED_CONFIDENCE=ALLOWED_CONFIDENCE, db=db, llm_calls=llm_calls, cnn_model = cnn_model, img_preprocessor = img_preprocessor, pdf_handler=pdf_handler, logger = logger)
         
         main(process_service)
 
@@ -115,3 +123,10 @@ if __name__ == "__main__":
         print(f"Ein unbekannter Fehler ist aufgetreten: {e}")
         sys.exit(1)
 
+
+
+
+
+
+# TODO
+    # in environment (Docker-compose.yml) noch den Pfad zum preprocessing-file schreiben, damit Bilder in in trainingsumgebungstypische Bilder gewandelt werden. 

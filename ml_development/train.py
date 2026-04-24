@@ -51,7 +51,7 @@ class ImageFolderWithLabels(Dataset):
         self.to_tensor = transforms.ToTensor()
         
         # Mapping von Ordnername zu Index (z.B. {'hund': 0, 'katze': 1})
-        self.classes = sorted([d for d in os.listdir(root_path) if os.path.isdir(os.path.join(root_path, d))])
+        self.classes = sorted([d for d in os.listdir(root_path) if os.path.isdir(os.path.join(root_path, d))],)
 
         self.class_to_idx = {cls_name: i for i, cls_name in enumerate(self.classes)}
         
@@ -341,7 +341,6 @@ class ManageModelTraining():
         return average_epoch_loss, epoch_acc
 
    
-
 
 
 def random_padding_collate_fn(batch):

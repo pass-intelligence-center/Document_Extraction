@@ -51,7 +51,7 @@ class ImagePreprocessor():
 
         # Dimensionssteuerungj (Kanäle nach vorne, Batchdimension hinzufügen.)
         padded_img = padded_img.transpose(2, 0, 1)
-        padded_img = np.expand_dims(padded_img.astype(np.float16), axis = 0)                       # Zusätzlich noch auf FP16 casten
+        padded_img = np.expand_dims(padded_img, axis = 0)                       # Zusätzlich noch auf FP16 casten
 
 
 

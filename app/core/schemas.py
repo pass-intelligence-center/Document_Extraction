@@ -6,7 +6,7 @@ from typing import Optional, List, Literal
 # Wir definieren, wie die exakte Definition der Punkte aussehen muss
 class DeliveryItem(BaseModel):
    
-    ItemNo: str = Field(description="5-stellige Artikelnummer, ggf. mit 2-stelligem Suffix (z.B. 01234SK). Der Suffix ist IMMER zweistellig, falls vorhanden.")
+    ItemNo: str = Field(description="Die Artikelnummer genau so, wie sie auf dem Beleg steht, sofern sie valide ist.")
     DelivDate: Optional[str] = Field(None, description="Wareneingangsdatum DD.MM.YYYY")
     Quantity: float = Field(description="Gelieferte Menge")
     ChangeStatus: str = Field(description="Lieferscheinnummer")
@@ -24,7 +24,14 @@ class DeliveryItem(BaseModel):
 
 # Fasst DeliveryItem zu einer List zusammen (Falls mehrere !UNTERSCHIEDLICHE! Items auf dem Lieferschein sind.)
 class DeliveryResponse(BaseModel):
-    reasoning: str = Field(description="Denk logisch darüber nach, welche Positionen du anhand des Schemas und des Prompts erfassen sollst. Welche Artikelnummern wurden als valide erkannt (5-stellig + 2-Stelliger Suffix) und warum wurden Packaging-Positionen sowie lieferanteninterne Positionen / Nummern ignoriert?")
+    reasoning: str = Field(description=(
+    "Schreibe hier Schritt für Schritt dein Protokoll: "
+    "1. Liste alle gefundenen Nummern auf. "
+    "2. Prüfe jede Nummer: Ist sie EXAKT 5-stellig (ggf. + 2-stelliger Suffix oder 'EK' als Prefix)? "
+    "3. Wenn eine Nummer gekürzt werden müsste oder zu lang ist (z.B. APSK), markiere sie als 'INVALID' und schließe sie aus. "
+    "4. Prüfe auf Duplikate: Wenn eine ItemNo bereits oben gelistet wurde, markiere sie als 'DUPLIKAT' und schließe sie aus. "
+    "Nur Nummern, die alle Tests bestehen, dürfen in 'positions' landen."
+    ))  
     positions: List[DeliveryItem]
 
 

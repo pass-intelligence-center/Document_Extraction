@@ -76,8 +76,8 @@ class InterpretPrediction():
         predicted_angle = prediction_mapping[predicted_box]
 
         confidence_model = probs[predicted_box]
-
-        return predicted_angle, confidence_model
+        
+        return predicted_angle, confidence_model * 100      #Hochskalieren auf Prozentzahl.
 
 
     @staticmethod
@@ -85,11 +85,12 @@ class InterpretPrediction():
 
         # Flag, um im ProcessAll zu checken, was zu tun ist. 
         confidence_ok = False
-        
         if confidence_cnn > ALLOWED_CONFIDENCE:
             confidence_ok = True
             
+            
             return confidence_ok
+        
         
         return confidence_ok
 
@@ -98,7 +99,7 @@ class InterpretPrediction():
     def evaluate_stategy(predicted_angle_list, loop_counter, confidence_ok_list):
 
         loop_counter += 1
-
+        
         # Sobald die While-Schleife 5 mal gelaufen ist und wir 5 Predictions haben wird die Confidence auf mind. 4 erwartet. 
         if loop_counter == 5:
             confidence_ok_list = [confidence_ok for confidence_ok in confidence_ok_list if confidence_ok == True]
@@ -122,7 +123,7 @@ class InterpretPrediction():
 
         
         # Status-Statement wird gesetzt, dass das Dokument um 90° CW gedreht werden muss. Dann beginnt die Schleife von vorne. 
-        if predicted_angle_list[0] in [90, 180]:
+        if predicted_angle_list[0] in [90, 270]:
             return "ROTATE_DOC_90_DEGREES", loop_counter
         
 
