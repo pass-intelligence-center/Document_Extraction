@@ -12,15 +12,16 @@ WORKDIR /app
 
 # Abhängigkeiten kopieren
 COPY requirements.txt .
-RUN pip install --trusted-host pypi.org \
+RUN pip install --no-cache-dir \
+                --trusted-host pypi.org \
                 --trusted-host pypi.python.org \
                 --trusted-host files.pythonhosted.org \
                 -r requirements.txt
 
 
 # Code in den Container kopieren
-COPY ./app ./app
+COPY . .
 
 
-CMD ["python", "app/main.py"]
+CMD ["python", "main.py"]
 
