@@ -1,7 +1,5 @@
 import onnxruntime as ort
 import numpy as np
-import fitz
-from PIL import Image
 
 
 

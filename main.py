@@ -63,9 +63,9 @@ if __name__ == "__main__":
         # Logger konfigurieren
         logger = logging.getLogger("Run-Alpha-Test")
         logger.setLevel(logging.INFO)
-        # Handler: Schreibt in die Datei 'training.log'
+        
         # Ohne zusätzliche Infos, damit deine Zeile exakt so bleibt wie dein print()
-        file_handler = logging.FileHandler("Alpha_Test.log")
+        file_handler = logging.FileHandler("Alpha_Test.log")    # schreibt in die Datei 'Alpha_Test.log'
         file_handler.setFormatter(logging.Formatter('%(message)s'))
         logger.addHandler(file_handler)
 
@@ -82,7 +82,7 @@ if __name__ == "__main__":
         ALLOWED_CONFIDENCE = os.getenv("ALLOWED_CONFIDENCE")
         # ALLOWED_CONFIDENCE wird hier umgewandelt in ein float
         ALLOWED_CONFIDENCE = float(ALLOWED_CONFIDENCE)
-        OPEN_AI_MODEL = os.getenv("OPEN_AI_MODEL")
+        MODEL = os.getenv("DEPLOYMENT_NAME")
         API_KEY = os.getenv("API_KEY")
 
         # ===============================================================================
@@ -95,14 +95,14 @@ if __name__ == "__main__":
         # ===============================================================================
         # Checken, ob alle Umgebungsvariablen existieren
         # ===============================================================================
-        config.validate_config(SCAN_PATH=SCAN_PATH, DB_PATH=DB_PATH, ALLOWED_CONFIDENCE=ALLOWED_CONFIDENCE, OPEN_AI_MODEL=OPEN_AI_MODEL, API_KEY=API_KEY, MODEL_PATH=model_path)     
+        config.validate_config(SCAN_PATH=SCAN_PATH, DB_PATH=DB_PATH, ALLOWED_CONFIDENCE=ALLOWED_CONFIDENCE, MODEL=MODEL, API_KEY=API_KEY, MODEL_PATH=model_path)     
 
 
         # ===============================================================================
         # Benötigte Objekte instanzieren und an Processing_Service übergeben
         # ===============================================================================    
         db = DataBaseHandler(DB_PATH = DB_PATH)
-        llm_calls = llm_client.LLM_Calls(API_KEY=API_KEY, MODEL=OPEN_AI_MODEL)
+        llm_calls = llm_client.LLM_Calls(API_KEY=API_KEY, MODEL=MODEL)
         cnn_model = model_service.ONNXWrapper(model_path=model_path)
         # resize_factor ist 3, da im Traning die Bilder immer um den Faktor 3 verkleinert wurden. - Genauso ist padding_color = 0.9, da es ebenfalls im Training auf diesem Wert lag. 
         img_preprocessor = ImagePreprocessor(resize_factor=3, padding_color=0.9)     

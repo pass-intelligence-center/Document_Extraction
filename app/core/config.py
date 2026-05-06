@@ -4,13 +4,13 @@ import app.core.custom_exceptions as C_Exceptions
 
 
 
-def validate_config(SCAN_PATH, DB_PATH, ALLOWED_CONFIDENCE, OPEN_AI_MODEL, API_KEY, MODEL_PATH):
+def validate_config(SCAN_PATH, DB_PATH, ALLOWED_CONFIDENCE, MODEL, API_KEY, MODEL_PATH):
     
     required_constants = {
         "SCAN_PATH": SCAN_PATH, 
         "DB_PATH": DB_PATH, 
         "ALLOWED_CONFIDENCE": ALLOWED_CONFIDENCE, 
-        "OPEN_AI_MODEL": OPEN_AI_MODEL, 
+        "MODEL": MODEL, 
         "API_KEY": API_KEY,
         "MODEL_PATH": MODEL_PATH
     }

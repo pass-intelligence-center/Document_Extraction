@@ -5,6 +5,10 @@
 
 openai
 python-dotenv
-fitz
+pymupdf
+python-dotenv
 httpx
 pydantic
+Pillow
+numpy
+onnxruntime

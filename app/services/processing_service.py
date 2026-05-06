@@ -20,6 +20,14 @@ class Process_All():
         self.missing_names = []             # Instanzvariable, damit zur laufzeit nur EINMAL pro Feststellung dies berechnet werden muss.
 
     
+
+    # Hier ist eine Mock-Funktion für den Mock-Test
+    def mock_send_images(self, b64_string_list, temperature = 0):
+        self.logger.info("Mock-Mode Running: Kein LLM-Call ausgeführt!")
+        self.logger.info(f"Anzahl der empfangenen Bilder = {len(b64_string_list)}")
+        return
+    
+    # Watcher auf das Verzeichnis. 
     def _deamon_activity(self):
         
         # Es wird ein Set geholt mit ALLEN Namen in der Datenbank
@@ -35,7 +43,7 @@ class Process_All():
     # =========================================================================================================
     def start_activity(self):
         
-        # Äußere Schleife (Endlosschleife, die das Programm am Leben hält. )
+        # Äußere Schleife (Endlosschleife, die das Programm am Leben hält.)
         while True:    
             
             # Innere Schleife (Deamon-Schleife) -> Läuft, BIS ein Element in dem set (missing_names)ist.
@@ -65,6 +73,8 @@ class Process_All():
             loop_counter = 0
             predicted_angle_list = []
             confidence_ok_list = []
+            # Nur für die Evaluierung der aktuellen Strategie:
+            confidence_values = []
 
             while status in ["START", "CONTINUE"]:
                          
@@ -84,6 +94,7 @@ class Process_All():
                 # Logik, um das weitere Vorgehen zu steuern
                 predicted_angle, confidence_cnn = InterpretPrediction.process_prediction(prediction)
                 predicted_angle_list.append(predicted_angle)
+                confidence_values.append(confidence_cnn)
 
 
                 # Schauen, ob der Wert der Confidence über der Verlangten Schwelle liegt. - Schließlich aufnehmen in die Liste
@@ -97,6 +108,10 @@ class Process_All():
                 if status == "SUCCESS":
                     doc = self.pdf_handler.rotate_pdf(doc, predicted_angle)
                     self.pdf_handler.save_pdf_doc(doc, chosen_doc_name)
+                    
+                    self.logger.info(f"Der Status der Evaluierungsmethodik ist: {status}")
+                    self.logger.info(f"Die Confidence über die 5 Durchläufe: {confidence_values}")
+                    self.logger.info(f"Die vorausgesagten Winkel über die 5 Durchläufe: {predicted_angle_list}")
                     break
                 
 
@@ -104,6 +119,9 @@ class Process_All():
                     doc.close()
                     # TODO
                         # Logik einfallen lassen, um mit aussortierten Dateien umzugehen. 
+                    self.logger.info(f"Der Status der Evaluierungsmethodik ist: {status}")
+                    self.logger.info(f"Die Confidence über die 5 Durchläufe: {confidence_values}")
+                    self.logger.info(f"Die vorausgesagten Winkel über die 5 Durchläufe: {predicted_angle_list}")
                     status = "FINISHED"
                 
 
@@ -114,6 +132,12 @@ class Process_All():
                     doc.close()
                     predicted_angle_list = []
                     confidence_ok_list = []
+                    
+                    self.logger.info(f"Der Status der Evaluierungsmethodik ist: {status}")
+                    
+                    # Strategie-Evaluierung
+                    self.logger.info(f"Die Confidence über die 5 Durchläufe: {confidence_values}")
+                    self.logger.info(f"Die vorausgesagten Winkel über die 5 Durchläufe: {predicted_angle_list}")
 
                     # Warten, bis das gedrehte Dokument wirklich gespeichert wurde, bevor es erneut geöffnet wird.
                     WaitService.time_out(timeout_seconds=0.3)
@@ -132,7 +156,7 @@ class Process_All():
             b64_string_list = encoder.encode_image(images_list = images_list, file_name = chosen_doc_name)
 
 
-
+            self.llm_calls.send_image_to_llm_for_read_out = self.mock_send_images
             # Die Antwort des LLMs wird auf Basis der geholten Liste generiert
             response = self.llm_calls.send_image_to_llm_for_read_out(b64_string_list = b64_string_list, temperature = 0)       
 

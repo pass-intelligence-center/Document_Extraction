@@ -1,11 +1,6 @@
 import fitz
-import os
 from pathlib import Path
 from PIL import Image
-import pytesseract
-import platform
-import io
-from app.services import encoder 
 import app.core.custom_exceptions as C_Exceptions
 from app.core.time_utils import WaitService
 

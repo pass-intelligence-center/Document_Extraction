@@ -1,10 +1,11 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 from typing import Optional, List, Literal
 
 
 
 # Wir definieren, wie die exakte Definition der Punkte aussehen muss
 class DeliveryItem(BaseModel):
+    model_config = ConfigDict(extra="forbid")
    
     ItemNo: str = Field(description="Die Artikelnummer genau so, wie sie auf dem Beleg steht, sofern sie valide ist.")
     DelivDate: Optional[str] = Field(None, description="Wareneingangsdatum DD.MM.YYYY")
@@ -24,6 +25,8 @@ class DeliveryItem(BaseModel):
 
 # Fasst DeliveryItem zu einer List zusammen (Falls mehrere !UNTERSCHIEDLICHE! Items auf dem Lieferschein sind.)
 class DeliveryResponse(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     reasoning: str = Field(description=(
     "Schreibe hier Schritt für Schritt dein Protokoll: "
     "1. Liste alle gefundenen Nummern auf. "
