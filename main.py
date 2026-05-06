@@ -60,12 +60,14 @@ def main(process_service):
 
 if __name__ == "__main__":
     try:
+        # Root-Verzeichnis setzen. 
+        BASE_DIR = Path(__file__).resolve().parent
         # Logger konfigurieren
         logger = logging.getLogger("Run-Alpha-Test")
         logger.setLevel(logging.INFO)
         
         # Ohne zusätzliche Infos, damit deine Zeile exakt so bleibt wie dein print()
-        file_handler = logging.FileHandler("Alpha_Test.log")    # schreibt in die Datei 'Alpha_Test.log'
+        file_handler = logging.FileHandler(Path(BASE_DIR / "Alpha_Test.log"))    # schreibt in die Datei 'Alpha_Test.log'
         file_handler.setFormatter(logging.Formatter('%(message)s'))
         logger.addHandler(file_handler)
 
@@ -73,9 +75,10 @@ if __name__ == "__main__":
         # Umgebungsvariablen initialisieren.
         # ===============================================================================
         load_dotenv()           # Nach .env suchen (hier API-Key) und schreibt in os.environ-Speicher.
-        SCAN_PATH = Path(os.getenv("SCAN_PATH", "./Lieferscheine_auslesen/data/scans")).absolute()          # "." - Wird gesetzt, damit bei fehlendem Path der Default = None nicht greift. (./scans ist zum Probelauf in der IDE.)
-        DB_PATH = Path(os.getenv("DB_PATH", "./Lieferscheine_auslesen/data")).absolute()
-        MODEL_DIRECTORY = Path(os.getenv("MODEL_DIRECTORY", "./Lieferscheine_auslesen/app/core/models")).absolute()
+       
+        SCAN_PATH = Path(os.getenv("SCAN_PATH", BASE_DIR / "data" / "scans")).absolute()          # "." - Wird gesetzt, damit bei fehlendem Path der Default = None nicht greift. (./scans ist zum Probelauf in der IDE.)
+        DB_PATH = Path(os.getenv("DB_PATH", BASE_DIR / "data")).absolute()
+        MODEL_DIRECTORY = Path(os.getenv("MODEL_DIRECTORY", BASE_DIR / "app" / "core" / "models")).absolute()
 
 
         # Bestimmt die Schwelle ab der ein LLM-Call zur OSD-Validierung gecallt wird. (if ALLOWED_CONFIDENCE < confidence: ...)
