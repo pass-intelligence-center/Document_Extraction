@@ -119,7 +119,7 @@ class PDFHandler():
     def check_with_db(self, db_names):
         
         # Die Instanzvariable PATH_MAP wird bei jedem Checkabruf erneuert. 
-        self.PATH_MAP = {pdf.name : pdf.absolute() for pdf in self.SCAN_PATH.glob("*.pdf")}
+        self.PATH_MAP = {pdf.name.strip() : pdf.absolute() for pdf in self.SCAN_PATH.rglob("*.pdf")}
         
         # Abfangen eines Fehlers, damit es nicht zum Crash führt. 
         if not self.PATH_MAP:

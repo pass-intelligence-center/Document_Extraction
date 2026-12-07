@@ -79,6 +79,8 @@ if __name__ == "__main__":
         SCAN_PATH = Path(os.getenv("SCAN_PATH", BASE_DIR / "data" / "scans")).absolute()          # "." - Wird gesetzt, damit bei fehlendem Path der Default = None nicht greift. (./scans ist zum Probelauf in der IDE.)
         DB_PATH = Path(os.getenv("DB_PATH", BASE_DIR / "data")).absolute()
         MODEL_DIRECTORY = Path(os.getenv("MODEL_DIRECTORY", BASE_DIR / "app" / "core" / "models")).absolute()
+        OUTSORTED_SCAN_PATH = Path(os.getenv("OUTSORTED_SCAN_PATH", BASE_DIR / "app" / "data" / "outsorted_scans")).absolute()
+
 
 
         # Bestimmt die Schwelle ab der ein LLM-Call zur OSD-Validierung gecallt wird. (if ALLOWED_CONFIDENCE < confidence: ...)
@@ -126,10 +128,3 @@ if __name__ == "__main__":
         print(f"Ein unbekannter Fehler ist aufgetreten: {e}")
         sys.exit(1)
 
-
-
-
-
-
-# TODO
-    # in environment (Docker-compose.yml) noch den Pfad zum preprocessing-file schreiben, damit Bilder in in trainingsumgebungstypische Bilder gewandelt werden. 

@@ -23,12 +23,12 @@ class Process_All():
 
     # Hier ist eine Mock-Funktion für den Mock-Test
     def mock_send_images(self, b64_string_list, temperature = 0):
-        self.logger.info("Mock-Mode Running: Kein LLM-Call ausgeführt!")
-        self.logger.info(f"Anzahl der empfangenen Bilder = {len(b64_string_list)}")
-        return
+        return "MOCK_RESPONSE. Dokument erfolgreich simuliert! "
     
     # Watcher auf das Verzeichnis. 
     def _deamon_activity(self):
+
+        self.logger.info(f"Deamon wurde ausgeführt!")
         
         # Es wird ein Set geholt mit ALLEN Namen in der Datenbank
         db_names = self.db.get_all_filenames()
@@ -43,9 +43,24 @@ class Process_All():
     # =========================================================================================================
     def start_activity(self):
         
+        
+        # Kleine Funktion, die hier mehrmals aufgerufen wird / werden kann. 
+        def get_doc():
+            
+            # Hier wird der Name aus dem Set gepoppt. Zur weiteren Verarbeitung. 
+            chosen_doc_name = self.missing_names.pop()
+            # Dokument wird hier eigentlich im RAM geöffnet und in einem Stream über fitz gehalten.
+            doc, chosen_doc_name = self.pdf_handler.acquire_pdf_stream(chosen_doc_name)
+
+            self.logger.info(f"Folgendes Dokument wird bearbeitet: {chosen_doc_name}.")
+
+            return chosen_doc_name, doc
+        
+
         # Äußere Schleife (Endlosschleife, die das Programm am Leben hält.)
         while True:    
             
+            self.logger.info(f"Die Anzahl an zu verarbeitenden Dokumenten, bevor es losgeht: {len(self.missing_names)}")
             # Innere Schleife (Deamon-Schleife) -> Läuft, BIS ein Element in dem set (missing_names)ist.
             while not self.missing_names:
             
@@ -58,13 +73,8 @@ class Process_All():
                 # Hier könnte in der Theorie eine Multiprocessing eingeführt werden. um den selben Prozess MEHRFACH zu starten (falls mehrere Dateien vorhanden sind)
 
             
-            # Hier wird der Name aus dem Set gepoppt. Zur weiteren Verarbeitung. 
-            chosen_doc_name = self.missing_names.pop() 
             
-            # Name der ausgewählten PDF sowie das PDF-Dokument werden geholt 
-            doc, chosen_doc_name = self.pdf_handler.acquire_pdf_stream(chosen_doc_name)
-            
-            self.logger.info(f"Folgendes Dokument wird bearbeitet: {chosen_doc_name}")
+            chosen_doc_name, doc = get_doc()
 
             # ================================================================================================================================
             # Innere Schleife, die die Logik und das behandeln PRO PDF-Dokument steuert! 
@@ -77,7 +87,7 @@ class Process_All():
             confidence_values = []
 
             while status in ["START", "CONTINUE"]:
-                         
+
 
                 # Die erste Seite des Dokuments wird extrahiert und als Image-Objekt zurückgegeben. 
                 img = self.pdf_handler.first_page_to_png(doc)
@@ -114,15 +124,33 @@ class Process_All():
                     self.logger.info(f"Die vorausgesagten Winkel über die 5 Durchläufe: {predicted_angle_list}")
                     break
                 
-
+            
                 if status.startswith("REJECT"):
                     doc.close()
                     # TODO
-                        # Logik einfallen lassen, um mit aussortierten Dateien umzugehen. 
+                        # Logik einfallen lassen, um mit aussortierten Dateien umzugehen. - derzeit wird jetzt nur die nächste Datei verarbeitet. 
                     self.logger.info(f"Der Status der Evaluierungsmethodik ist: {status}")
                     self.logger.info(f"Die Confidence über die 5 Durchläufe: {confidence_values}")
                     self.logger.info(f"Die vorausgesagten Winkel über die 5 Durchläufe: {predicted_angle_list}")
-                    status = "FINISHED"
+                    
+    
+                    # Sicherheitsabfrage, um abzuklären, dass nur ein neues Dokument geholt wird, wenn die Liste noch voll ist. 
+                    if len(self.missing_names) > 0:
+                        self.logger.info(f"Anzahl der Dokumente: {self.missing_names}")
+                        chosen_doc_name, doc = get_doc()
+
+                        # Hier werden Variablen wieder auf den Ursprung zurückgesetzt
+                        status = "START"
+                        loop_counter = 0
+                        predicted_angle_list = []
+                        confidence_ok_list = []
+                        confidence_values = []
+                    
+                    else:
+                        # Letzte Datei im Set -> Springen zurück in die Endlosschleife.
+                        break
+                        
+                
                 
 
                 if status == "ROTATE_DOC_90_DEGREES":
@@ -149,6 +177,12 @@ class Process_All():
                     
             
 
+            if status.startswith("REJECT"):
+                self.logger.info("Keine unverarbeiteten Dateien im Verzeichnis, springe zurück zum Deamon.\n")
+                continue
+            
+
+            self.logger.info(f"Status: {status} | doc: {doc}")
             images_list = self.pdf_handler.convert_to_png_list(doc, chosen_doc_name)
                        
             
@@ -157,11 +191,11 @@ class Process_All():
 
 
             self.llm_calls.send_image_to_llm_for_read_out = self.mock_send_images
+            
             # Die Antwort des LLMs wird auf Basis der geholten Liste generiert
             response = self.llm_calls.send_image_to_llm_for_read_out(b64_string_list = b64_string_list, temperature = 0)       
 
-            # TODO 
-                # Hier statt des Prints das Logging einfügen. 
+
             self.logger.info(f"Die Antwort Des Modells: {response}\n")
                         
 

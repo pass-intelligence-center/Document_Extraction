@@ -6,9 +6,11 @@ services:
     volumes:
       # Verknüpft den lokalen Ordner mit dem Ordner im Container  (Mountet echten Ordner im Container)
       - ./model_directory:/app/core/models
-      - ./scans:/data/scans
-      - ./data:/data
+      - ./scans:/app/data/scans
+      - ./outsorted_scans:/app/data/outsorted_scans
+      - ./data:/app/data
     environment:
-      - SCAN_PATH=/data/scans
-      - DB_PATH=/data
+      - SCAN_PATH=/app/data/scans
+      - OUTSORTED_SCAN_PATH=/app/data/outsorted_scans
+      - DB_PATH=/app/data
       - MODEL_DIRECTORY=/app/core/models
